@@ -10,7 +10,7 @@ common.settingsStore.setDefault({
     solidBackground: false,
     backgroundColor: '#00ff00',
     hideHeader: false,
-    splitFrontBehind: false,
+    splitFrontBehind: true,
     sortByActive: true,
     includeAero: true,
     includeDraft: true,
@@ -36,7 +36,7 @@ let powerupData = [
     },
     {
         "name": "COFFEE_STOP",
-        "image": "COFFE_STOP.svg",
+        "image": "COFFEE_STOP.svg",
         "count": 0,
         "include": typeof(settings.includeCoffee) == "undefined" ? true : settings.includeCoffee
     },
