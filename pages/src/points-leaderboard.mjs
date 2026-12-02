@@ -169,7 +169,7 @@ const formatTime = (milliseconds,timePrecision) => {
 async function getKnownRacersV2(watching, currentEventConfig) {
     let eventSubgroupId;
     let segmentData;
-    if (!watching.state.eventSubgroupId && lastKnownSG.eventSubgroupId > 0) {
+    if (!watching.state.eventSubgroupId && lastKnownSG?.eventSubgroupId > 0) {
         eventSubgroupId = lastKnownSG.eventSubgroupId;
         segmentData = lastKnownSegmentData;
     } else {
@@ -310,8 +310,8 @@ async function getKnownRacers(watching) {
     // todo - deal with sg = 0 after race is over
     let eventSubgroupId;
     let segmentData;
-    if (!watching.state.eventSubgroupId && lastKnownSG.eventSubgroupId > 0) {
-        eventSubgroupId = lastKnownSG.eventSubgroupId;
+    if (!watching.state.eventSubgroupId && lastKnownSG?.eventSubgroupId > 0) {
+        eventSubgroupId = lastKnownSG?.eventSubgroupId;
         segmentData = lastKnownSegmentData;
     } else {
         eventSubgroupId = watching.state.eventSubgroupId;
@@ -435,8 +435,8 @@ async function monitorAllCats(eventSubgroupId, currentEventConfig) {
 async function getAllSegmentResults(watching, currentEventConfig) {
     let eventSubgroupId;
     let segmentData;    
-    if (!watching.state.eventSubgroupId && lastKnownSG.eventSubgroupId > 0) {
-        eventSubgroupId = lastKnownSG.eventSubgroupId;
+    if (!watching.state.eventSubgroupId && lastKnownSG?.eventSubgroupId > 0) {
+        eventSubgroupId = lastKnownSG?.eventSubgroupId;
         segmentData = lastKnownSegmentData;
     } else {
         eventSubgroupId = watching.state.eventSubgroupId;
@@ -490,8 +490,8 @@ async function getAllSegmentResults(watching, currentEventConfig) {
 
 async function getRaceResults(watching) {
     let eventSubgroupId;
-    if (!watching.state.eventSubgroupId && lastKnownSG.eventSubgroupId > 0) {
-        eventSubgroupId = lastKnownSG.eventSubgroupId;
+    if (!watching.state.eventSubgroupId && lastKnownSG?.eventSubgroupId > 0) {
+        eventSubgroupId = lastKnownSG?.eventSubgroupId;
     } else {
         eventSubgroupId = watching.state.eventSubgroupId;
     }
@@ -518,8 +518,8 @@ async function processResults(watching, dbResults, currentEventConfig, overrideC
         console.log("processResults overrideConfig", overrideConfig)
         eventSubgroupId == overrideConfig.eventSubgroupId;
         segmentData = overrideConfig.segments;
-    } else if (!watching.state.eventSubgroupId && lastKnownSG.eventSubgroupId > 0) {
-        eventSubgroupId = lastKnownSG.eventSubgroupId;
+    } else if (!watching.state.eventSubgroupId && lastKnownSG?.eventSubgroupId > 0) {
+        eventSubgroupId = lastKnownSG?.eventSubgroupId;
         segmentData = lastKnownSegmentData;
         //console.log("Using last known segment data")
     } else {
@@ -1270,12 +1270,12 @@ function getPreviewData() {
 }
 
 async function updateRacerStatus(states) {
-    if (lastKnownSG.eventSubgroupId == 0) {
+    if (lastKnownSG?.eventSubgroupId == 0) {
         return; // wait until watching rider is in an event
     };
     for (let state of states) {
         let racerStatus = allKnownRacersStatus.get(state.athleteId);
-        if (!racerStatus && state.eventSubgroupId == lastKnownSG.eventSubgroupId) {
+        if (!racerStatus && state.eventSubgroupId == lastKnownSG?.eventSubgroupId) {
             racerStatus = {
                 athleteId: state.athleteId,
                 eventSubgroupId: state.eventSubgroupId,
@@ -1298,7 +1298,7 @@ function updateSegmentHint(watching) {
         nextSegmentDiv.classList.add("hidden");
         return;
     }
-    if (watching.state.eventSubgroupId != 0 || lastKnownSG.eventSubgroupId > 0) {        
+    if (watching.state.eventSubgroupId != 0 || lastKnownSG?.eventSubgroupId > 0) {        
         
         if (watching.segmentData?.routeSegments) {
             const segmentFinishLines = watching.segmentData.routeSegments.filter(segment => segment.name.includes("Finish") && !segment.finishArchOnly);
@@ -1330,18 +1330,18 @@ function updateSegmentHint(watching) {
                             if (eventPowerups[0].type == "powerup_percent") {                                                
                                 puImgs += "&nbsp;"
                                 for (let key in eventPowerups[0].powerups) {
-                                    puImgs += `<img src="./images/${key}.png" class="puImg">`
+                                    puImgs += `<img src="/pages/images/powerups/${key}.svg" class="puImg">`
                                 }
                             } else if (eventPowerups[0].type == "arch_powerup") {
                                 let nextArchId = nextSegmentFinish ? nextFinishLine.archId : nextSegment.archId || 0;
                                 puImgs += "&nbsp;"  
                                 if (eventPowerups[0].powerups[nextArchId]) {
-                                    puImgs += `<img src="./images/${eventPowerups[0].powerups[nextArchId]}.png" class="puImg">`
+                                    puImgs += `<img src="/pages/images/powerups/${eventPowerups[0].powerups[nextArchId]}.svg" class="puImg">`
                                 } else {
-                                    puImgs += '&nbsp<img src="./images/smallXP.png" class="puImg">'
+                                    puImgs += '&nbsp<img src="/pages/images/powerups/BONUS_XP_LIGHT.svg" class="puImg">'
                                 }
                             } else if (eventPowerups[0].type == "nopowerups") {
-                                puImgs += '&nbsp<img src="./images/smallXP.png" class="puImg">'
+                                puImgs += '&nbsp<img src="/pages/images/powerups/BONUS_XP_LIGHT.svg" class="puImg">'
                             } else if (eventPowerups[0].type == "standard") {
                                 puImgs += '&nbsp;<img src="./images/aero.png" class="puImg"><img src="./images/feather.png" class="puImg"><img src="./images/draft.png" class="puImg">'
                             } 
@@ -1416,7 +1416,7 @@ async function getLeaderboard() {
 
 
 async function _getLeaderboard(watching) {
-    if (watching.state.eventSubgroupId != 0 || lastKnownSG.eventSubgroupId > 0) {        
+    if (watching.state.eventSubgroupId != 0 || lastKnownSG?.eventSubgroupId > 0) {        
         
         if (watching.segmentData?.routeSegments) {
             const segmentFinishLines = watching.segmentData.routeSegments.filter(segment => segment.name.includes("Finish") && !segment.finishArchOnly);
@@ -1452,7 +1452,7 @@ async function _getLeaderboard(watching) {
             //console.log("not in an event")
             refresh = Date.now();
             settings = common.settingsStore.get();
-            if (settings.lastKnownSG?.eventSubgroupId != lastKnownSG.eventSubgroupId) {
+            if (settings.lastKnownSG?.eventSubgroupId != lastKnownSG?.eventSubgroupId) {
                 //console.log("Saving last knownSG")
                 common.settingsStore.set("lastKnownSG", lastKnownSG)
                 settings = common.settingsStore.get();
@@ -1481,8 +1481,8 @@ async function _getLeaderboard(watching) {
             if (overrideConfig && (Date.now() - overrideConfig.ts < (1000 * 60 * 60 * 2))) {
                 console.log("Found a custom config that is less than two hours old", overrideConfig)                
                 eventSubgroupId = parseInt(overrideConfig.eventSubgroupId);
-            } else if (!watching.state.eventSubgroupId && lastKnownSG.eventSubgroupId > 0) {
-                eventSubgroupId = lastKnownSG.eventSubgroupId;
+            } else if (!watching.state.eventSubgroupId && lastKnownSG?.eventSubgroupId > 0) {
+                eventSubgroupId = lastKnownSG?.eventSubgroupId;
                 if (overrideConfig && (Date.now() - overrideConfig.ts > (1000 * 60 * 60 * 2))) {
                     console.warn("Clearing overrideConfig > 2 hours");
                     common.settingsStore.set("configOverride")
