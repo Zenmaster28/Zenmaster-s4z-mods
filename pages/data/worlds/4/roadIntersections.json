@@ -76,7 +76,7 @@
               "turnFilePath": "",
               "forward": true,
               "exitTime": 1000000.0,
-              "b": "1",
+              "b": "0",
               "turnText": "",
               "d": false
             }
@@ -369,7 +369,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_NY_Icerink.tga",
               "forward": false,
               "exitTime": 1000000.0,
-              "b": "1",
+              "b": "0",
               "turnText": "Park Loop Reverse",
               "d": false
             }
@@ -785,7 +785,7 @@
               "turnFilePath": "",
               "forward": true,
               "exitTime": 1000000.0,
-              "b": "1",
+              "b": "0",
               "turnText": "",
               "d": false
             }
@@ -1152,7 +1152,7 @@
               "alt": 263,
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_NY_Tavern.tga",
               "forward": false,
-              "exitTime": 0.7653950339159885,
+              "exitTime": 0.735641053,
               "b": "0",
               "turnText": "Park Loop",
               "d": false
@@ -1313,7 +1313,7 @@
     "intersections": [
       {
         "type": "ENTITY_TYPE_INTERSECTIONMARKER",
-        "m_roadTime1": 0.872197,
+        "m_roadTime1": 0.053175,
         "m_roadTime2": 0.053175,
         "m_roadId": 13,
         "m_markerId": 130000,
@@ -1478,7 +1478,7 @@
       {
         "type": "ENTITY_TYPE_INTERSECTIONMARKER",
         "m_roadTime1": 0.1,
-        "m_roadTime2": 0.9,
+        "m_roadTime2": 0.9895666664,
         "m_roadId": 17,
         "m_markerId": 170000,
         "forward": [
@@ -1488,8 +1488,8 @@
               "alt": 265,
               "turnFilePath": "",
               "forward": false,
-              "exitTime": 0.9,
-              "b": "1",
+              "exitTime": 0.989566666355728,
+              "b": "0",
               "turnText": "",
               "d": false
             }
@@ -2209,7 +2209,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_NY_TheMet.tga",
               "forward": true,
               "exitTime": 1000000.0,
-              "b": "1",
+              "b": "0",
               "turnText": "Sky Loop",
               "d": false
             }
@@ -2449,7 +2449,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_NY_TheMet.tga",
               "forward": true,
               "exitTime": 1000000.0,
-              "b": "1",
+              "b": "0",
               "turnText": "Sky Loop",
               "d": false
             }
@@ -2876,7 +2876,7 @@
               "turnFilePath": "",
               "forward": true,
               "exitTime": 0.9640000144,
-              "b": "1",
+              "b": "0",
               "turnText": "",
               "d": false
             }
@@ -2890,7 +2890,7 @@
               "turnFilePath": "",
               "forward": false,
               "exitTime": 0.0583000009,
-              "b": "1",
+              "b": "0",
               "turnText": "",
               "d": false
             }
@@ -3136,7 +3136,7 @@
               "turnFilePath": "",
               "forward": false,
               "exitTime": 0.018468,
-              "b": "1",
+              "b": "0",
               "turnText": "",
               "d": false
             }
@@ -3450,7 +3450,7 @@
               "turnFilePath": "",
               "forward": false,
               "exitTime": 0.9524763551584436,
-              "b": "1",
+              "b": "0",
               "turnText": "",
               "d": false
             }
@@ -6371,7 +6371,6 @@
   },
   {
     "id": 249,
-    "roadIsPaddock": true,
     "intersections": [
       {
         "type": "ENTITY_TYPE_INTERSECTIONMARKER",
@@ -6413,7 +6412,6 @@
   },
   {
     "id": 250,
-    "roadIsPaddock": true,
     "intersections": [
       {
         "type": "ENTITY_TYPE_INTERSECTIONMARKER",
@@ -7112,6 +7110,7 @@
   {
     "id": 269,
     "roadIsPaddock": true,
+    "paddockExitRoadTime": 0.495,
     "intersections": [
       {
         "type": "ENTITY_TYPE_INTERSECTIONMARKER",

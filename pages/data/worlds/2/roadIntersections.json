@@ -259,7 +259,7 @@
               "exitTime": 0.1797000054,
               "b": "0",
               "turnText": "",
-              "d": true
+              "d": false
             }
           }
         ],
@@ -538,8 +538,8 @@
     "intersections": [
       {
         "type": "ENTITY_TYPE_INTERSECTIONMARKER",
-        "m_roadTime1": 0.232825592,
-        "m_roadTime2": 0.6319519499,
+        "m_roadTime1": 0.1260922579,
+        "m_roadTime2": 0.7262408395,
         "m_roadId": 10,
         "m_markerId": 100000,
         "forward": [
@@ -549,7 +549,7 @@
               "alt": 265,
               "turnFilePath": "",
               "forward": true,
-              "exitTime": 0.6319519499,
+              "exitTime": 0.7262408394913881,
               "b": "0",
               "turnText": "",
               "d": false
@@ -563,7 +563,7 @@
               "alt": 265,
               "turnFilePath": "",
               "forward": true,
-              "exitTime": 0.232825592,
+              "exitTime": 0.12609225787144107,
               "b": "0",
               "turnText": "",
               "d": false

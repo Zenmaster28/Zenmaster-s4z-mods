@@ -754,7 +754,7 @@
               "turnFilePath": "UI\\WhiteOrangeTheme\\HUD\\Route_Navigation\\Route_Select_BoxHill.tga",
               "forward": true,
               "exitTime": 1000000.0,
-              "b": "1",
+              "b": "0",
               "turnText": "Fox Hill",
               "d": false
             }

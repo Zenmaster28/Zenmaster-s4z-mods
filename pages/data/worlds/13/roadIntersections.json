@@ -1484,7 +1484,7 @@
       {
         "type": "ENTITY_TYPE_INTERSECTIONMARKER",
         "m_roadTime1": 0.6215838375,
-        "m_roadTime2": 1.0,
+        "m_roadTime2": 0.99,
         "m_roadId": 26,
         "m_markerId": 260000,
         "forward": [
@@ -1494,7 +1494,7 @@
               "alt": 265,
               "turnFilePath": "",
               "forward": true,
-              "exitTime": 1.0,
+              "exitTime": 0.99,
               "b": "0",
               "turnText": "",
               "d": false

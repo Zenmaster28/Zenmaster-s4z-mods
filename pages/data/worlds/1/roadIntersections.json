@@ -1370,7 +1370,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Ruins.tga",
               "forward": false,
               "exitTime": 0.8701870337037269,
-              "b": "5",
+              "b": "0",
               "turnText": "Jungle/Alpe",
               "d": false
             }
@@ -1432,7 +1432,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Ruins.tga",
               "forward": false,
               "exitTime": 0.8904138319,
-              "b": "5",
+              "b": "0",
               "turnText": "Jungle/Alpe",
               "d": false
             }
@@ -1609,7 +1609,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Cumbre.tga",
               "forward": false,
               "exitTime": 0.42847079392998505,
-              "b": "10",
+              "b": "0",
               "turnText": "Ciudad La Cumbre",
               "d": false
             }
@@ -1657,7 +1657,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Cumbre.tga",
               "forward": false,
               "exitTime": 0.4345023985359207,
-              "b": "10",
+              "b": "0",
               "turnText": "Ciudad La Cumbre",
               "d": false
             }
@@ -2511,7 +2511,7 @@
       },
       {
         "type": "ENTITY_TYPE_INTERSECTIONMARKER",
-        "m_roadTime1": 1.0,
+        "m_roadTime1": 0.9835917958,
         "m_roadTime2": 0.9835917958,
         "m_roadId": 23,
         "m_markerId": 230003,
@@ -3316,7 +3316,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Alpe.tga",
               "forward": false,
               "exitTime": 0.657485,
-              "b": "6",
+              "b": "0",
               "turnText": "Alpe du Zwift",
               "d": false
             }
@@ -3338,7 +3338,7 @@
               "turnFilePath": "UI\\WhiteOrangeTheme\\HUD\\Route_Navigation\\Route_Select_Alpe.tga",
               "forward": false,
               "exitTime": 0.644329,
-              "b": "6",
+              "b": "0",
               "turnText": "Alpe du Zwift",
               "d": false
             }
@@ -3530,7 +3530,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Cumbre.tga",
               "forward": false,
               "exitTime": 0.4983006796971807,
-              "b": "10",
+              "b": "0",
               "turnText": "Ciudad La Cumbre",
               "d": false
             }
@@ -3578,12 +3578,82 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Cumbre.tga",
               "forward": false,
               "exitTime": 0.51979067826875,
-              "b": "10",
+              "b": "0",
               "turnText": "Ciudad La Cumbre",
               "d": false
             }
           }
         ],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.7858557624,
+        "m_roadTime2": 0.8041935035,
+        "m_roadId": 35,
+        "m_markerId": 350010,
+        "forward": [],
+        "reverse": [
+          {
+            "option": {
+              "road": 35,
+              "alt": 265,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_RuinsWaterfall.tga",
+              "forward": false,
+              "exitTime": 1000000.0,
+              "b": "0",
+              "turnText": "Mayan Loop",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 224,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_SeafoamCircuit.tga",
+              "forward": false,
+              "exitTime": 0.7858557624005016,
+              "b": "0",
+              "turnText": "Seafoam Circuit",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.7539811839,
+        "m_roadTime2": 0.7619235912,
+        "m_roadId": 35,
+        "m_markerId": 350011,
+        "forward": [
+          {
+            "option": {
+              "road": 225,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_SeafoamCircuit.tga",
+              "forward": false,
+              "exitTime": 0.7619235911632813,
+              "b": "0",
+              "turnText": "Seafoam Circuit",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 35,
+              "alt": 265,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_WaterfallBridge.tga",
+              "forward": true,
+              "exitTime": 1000000.0,
+              "b": "0",
+              "turnText": "Mayan Loop Reverse",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
         "b": 0
       }
     ]
@@ -3680,45 +3750,7 @@
     "id": 37
   },
   {
-    "id": 38,
-    "intersections": [
-      {
-        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
-        "m_roadTime1": 0.01,
-        "m_roadTime2": 0.99,
-        "m_roadId": 38,
-        "m_markerId": 380000,
-        "forward": [
-          {
-            "option": {
-              "road": 35,
-              "alt": 265,
-              "turnFilePath": "",
-              "forward": true,
-              "exitTime": 0.99,
-              "b": "0",
-              "turnText": "",
-              "d": false
-            }
-          }
-        ],
-        "reverse": [
-          {
-            "option": {
-              "road": 37,
-              "alt": 265,
-              "turnFilePath": "",
-              "forward": true,
-              "exitTime": 0.01,
-              "b": "0",
-              "turnText": "",
-              "d": false
-            }
-          }
-        ],
-        "b": 0
-      }
-    ]
+    "id": 38
   },
   {
     "id": 39,
@@ -5627,7 +5659,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Cumbre.tga",
               "forward": false,
               "exitTime": 0.5456047911,
-              "b": "10",
+              "b": "0",
               "turnText": "Ciudad La Cumbre",
               "d": false
             }
@@ -6016,7 +6048,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Cumbre.tga",
               "forward": false,
               "exitTime": 0.260671675,
-              "b": "10",
+              "b": "0",
               "turnText": "Ciudad La Cumbre",
               "d": false
             }
@@ -7482,7 +7514,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Ruins.tga",
               "forward": false,
               "exitTime": 1000000.0,
-              "b": "5",
+              "b": "0",
               "turnText": "Jungle/Alpe",
               "d": false
             }
@@ -8497,6 +8529,15 @@
     ]
   },
   {
+    "id": 227
+  },
+  {
+    "id": 228
+  },
+  {
+    "id": 229
+  },
+  {
     "id": 97,
     "intersections": [
       {
@@ -8590,7 +8631,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Cumbre.tga",
               "forward": true,
               "exitTime": 0.007636144387951807,
-              "b": "10",
+              "b": "0",
               "turnText": "Ciudad La Cumbre",
               "d": false
             }
@@ -9186,7 +9227,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Station.tga",
               "forward": true,
               "exitTime": 0.40926757648958206,
-              "b": "10",
+              "b": "0",
               "turnText": "Radio Tower",
               "d": false
             }
@@ -9198,7 +9239,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Desert.tga",
               "forward": true,
               "exitTime": 1000000.0,
-              "b": "10",
+              "b": "0",
               "turnText": "Fuego Flats",
               "d": false
             }
@@ -9222,7 +9263,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_RuinsWaterfall.tga",
               "forward": false,
               "exitTime": 1000000.0,
-              "b": "10",
+              "b": "0",
               "turnText": "Jungle Ruins",
               "d": false
             }
@@ -9234,7 +9275,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Station.tga",
               "forward": true,
               "exitTime": 0.4224301142,
-              "b": "10",
+              "b": "0",
               "turnText": "Radio Tower",
               "d": false
             }
@@ -9269,7 +9310,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Station.tga",
               "forward": false,
               "exitTime": 0.07112318207598936,
-              "b": "10",
+              "b": "0",
               "turnText": "Radio Tower",
               "d": false
             }
@@ -9291,7 +9332,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Station.tga",
               "forward": false,
               "exitTime": 0.06182164948889322,
-              "b": "10",
+              "b": "0",
               "turnText": "Radio Tower",
               "d": false
             }
@@ -9303,7 +9344,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Cumbre.tga",
               "forward": true,
               "exitTime": 1000000.0,
-              "b": "10",
+              "b": "0",
               "turnText": "Ciudad La Cumbre",
               "d": false
             }
@@ -9459,7 +9500,7 @@
               "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Cumbre.tga",
               "forward": true,
               "exitTime": 0.9991647058792478,
-              "b": "10",
+              "b": "0",
               "turnText": "Ciudad La Cumbre",
               "d": false
             }
@@ -9695,6 +9736,35 @@
             }
           }
         ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 158,
+    "roadIsPaddock": true,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.2066666728,
+        "m_roadTime2": 0.7940333275,
+        "m_roadId": 158,
+        "m_markerId": 1580000,
+        "forward": [
+          {
+            "option": {
+              "road": 196,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": false,
+              "exitTime": 0.7940333275154176,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
         "b": 0
       }
     ]
@@ -10616,6 +10686,1729 @@
               "exitTime": 0.7947140951047231,
               "b": "0",
               "turnText": "Volcano Circuit",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.8985877163,
+        "m_roadTime2": 0.9174875137,
+        "m_roadId": 192,
+        "m_markerId": 1920002,
+        "forward": [
+          {
+            "option": {
+              "road": 192,
+              "alt": 265,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Island_Loop.tga",
+              "forward": true,
+              "exitTime": 1000000.0,
+              "b": "0",
+              "turnText": "Jarvis Island",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 210,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_CalderaCruiser.tga",
+              "forward": false,
+              "exitTime": 0.9174875136554874,
+              "b": "0",
+              "turnText": "Caldera Cruiser",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.9348974695,
+        "m_roadTime2": 0.961075469,
+        "m_roadId": 192,
+        "m_markerId": 1920003,
+        "forward": [],
+        "reverse": [
+          {
+            "option": {
+              "road": 199,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_CalderaCruiser.tga",
+              "forward": false,
+              "exitTime": 0.9348974695448078,
+              "b": "0",
+              "turnText": "Caldera Cruiser",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 192,
+              "alt": 265,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Volcano.tga",
+              "forward": false,
+              "exitTime": 1000000.0,
+              "b": "0",
+              "turnText": "Volcano",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 193,
+    "roadIsPaddock": true,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.6564671974,
+        "m_roadTime2": 0.8950006687,
+        "m_roadId": 193,
+        "m_markerId": 1930000,
+        "forward": [
+          {
+            "option": {
+              "road": 196,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.8950006687485511,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.592926419,
+        "m_roadTime2": 0.6858346127,
+        "m_roadId": 193,
+        "m_markerId": 1930001,
+        "forward": [
+          {
+            "option": {
+              "road": 193,
+              "alt": 263,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 1000000.0,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 158,
+              "alt": 262,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.6858346126558869,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 194,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.6650592724,
+        "m_roadTime2": 0.9456675979,
+        "m_roadId": 194,
+        "m_markerId": 1940000,
+        "forward": [
+          {
+            "option": {
+              "road": 218,
+              "alt": 262,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.9456675979073585,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.0473833347,
+        "m_roadTime2": 0.2068406246,
+        "m_roadId": 194,
+        "m_markerId": 1940001,
+        "forward": [],
+        "reverse": [
+          {
+            "option": {
+              "road": 219,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_SeafoamCircuit.tga",
+              "forward": true,
+              "exitTime": 0.047383334745466736,
+              "b": "0",
+              "turnText": "Seafoam Circuit",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 220,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_SeafoamCircuit.tga",
+              "forward": true,
+              "exitTime": 0.047383334745466736,
+              "b": "0",
+              "turnText": "Seafoam Circuit Reverse",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 195,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.856623123,
+        "m_roadTime2": 0.9864999995,
+        "m_roadId": 195,
+        "m_markerId": 1950000,
+        "forward": [
+          {
+            "option": {
+              "road": 212,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_CalderaCruiser.tga",
+              "forward": true,
+              "exitTime": 0.9864999995249999,
+              "b": "0",
+              "turnText": "Caldera Cruiser",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 211,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_CalderaCruiser.tga",
+              "forward": true,
+              "exitTime": 0.9864999995249999,
+              "b": "0",
+              "turnText": "Caldera Cruiser Reverse",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.0318166679,
+        "m_roadTime2": 0.1922447077,
+        "m_roadId": 195,
+        "m_markerId": 1950001,
+        "forward": [],
+        "reverse": [
+          {
+            "option": {
+              "road": 210,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Volcano.tga",
+              "forward": true,
+              "exitTime": 0.031816667891666664,
+              "b": "0",
+              "turnText": "Volcano",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 199,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Island_Loop.tga",
+              "forward": true,
+              "exitTime": 0.031816667891666664,
+              "b": "0",
+              "turnText": "Jarvis Island",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 196,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.9709046435,
+        "m_roadTime2": 0.9961180765,
+        "m_roadId": 196,
+        "m_markerId": 1960001,
+        "forward": [],
+        "reverse": [
+          {
+            "option": {
+              "road": 196,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_CalderaCruiser.tga",
+              "forward": false,
+              "exitTime": 1000000.0,
+              "b": "0",
+              "turnText": "Caldera Cruiser",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 212,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Island_Loop.tga",
+              "forward": false,
+              "exitTime": 0.9709046435384615,
+              "b": "0",
+              "turnText": "Jarvis Island",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.9036721381,
+        "m_roadTime2": 0.9352930119,
+        "m_roadId": 196,
+        "m_markerId": 1960000,
+        "forward": [
+          {
+            "option": {
+              "road": 211,
+              "alt": 265,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_Island_Loop.tga",
+              "forward": false,
+              "exitTime": 0.9352930119076923,
+              "b": "0",
+              "turnText": "Jarvis Island",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 196,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_CalderaCruiser.tga",
+              "forward": true,
+              "exitTime": 1000000.0,
+              "b": "0",
+              "turnText": "Caldera Cruiser",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.2516195881,
+        "m_roadTime2": 0.2780495594,
+        "m_roadId": 196,
+        "m_markerId": 1960002,
+        "forward": [
+          {
+            "option": {
+              "road": 214,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_PowerIslands.tga",
+              "forward": true,
+              "exitTime": 0.2780495593846154,
+              "b": "0",
+              "turnText": "Power Islands",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 196,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_CalderaCruiser.tga",
+              "forward": true,
+              "exitTime": 1000000.0,
+              "b": "0",
+              "turnText": "Caldera Cruiser",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.3104213938,
+        "m_roadTime2": 0.3363066267,
+        "m_roadId": 196,
+        "m_markerId": 1960003,
+        "forward": [],
+        "reverse": [
+          {
+            "option": {
+              "road": 196,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_CalderaCruiser.tga",
+              "forward": false,
+              "exitTime": 1000000.0,
+              "b": "0",
+              "turnText": "Caldera Cruiser Reverse",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 213,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_PowerIslands.tga",
+              "forward": false,
+              "exitTime": 0.31042139381538464,
+              "b": "0",
+              "turnText": "Power Islands",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 199,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.01,
+        "m_roadTime2": 0.676566657,
+        "m_roadId": 199,
+        "m_markerId": 1990000,
+        "forward": [
+          {
+            "option": {
+              "road": 192,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.6765666570276155,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [
+          {
+            "option": {
+              "road": 195,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.01,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 200,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.3164635909,
+        "m_roadTime2": 0.3306272656,
+        "m_roadId": 200,
+        "m_markerId": 2000000,
+        "forward": [
+          {
+            "option": {
+              "road": 215,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_CalderaCruiser.tga",
+              "forward": false,
+              "exitTime": 0.3306272655515151,
+              "b": "0",
+              "turnText": "Caldera Cruiser",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 200,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_PowerIslands.tga",
+              "forward": true,
+              "exitTime": 1000000.0,
+              "b": "0",
+              "turnText": "Power Islands",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.396188951,
+        "m_roadTime2": 0.4177352995,
+        "m_roadId": 200,
+        "m_markerId": 2000001,
+        "forward": [],
+        "reverse": [
+          {
+            "option": {
+              "road": 200,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_PowerIslands.tga",
+              "forward": false,
+              "exitTime": 1000000.0,
+              "b": "0",
+              "turnText": "Power Islands Reverse",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 216,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_CalderaCruiser.tga",
+              "forward": false,
+              "exitTime": 0.39618895098181817,
+              "b": "0",
+              "turnText": "Caldera Cruiser",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.5345054448,
+        "m_roadTime2": 0.5693066764,
+        "m_roadId": 200,
+        "m_markerId": 2000002,
+        "forward": [
+          {
+            "option": {
+              "road": 218,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_SeafoamCircuit.tga",
+              "forward": false,
+              "exitTime": 0.5693066763636363,
+              "b": "0",
+              "turnText": "Seafoam Circuit",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 200,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_PowerIslands.tga",
+              "forward": true,
+              "exitTime": 1000000.0,
+              "b": "0",
+              "turnText": "Power Islands",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.6388957938,
+        "m_roadTime2": 0.6511745817,
+        "m_roadId": 200,
+        "m_markerId": 2000003,
+        "forward": [],
+        "reverse": [
+          {
+            "option": {
+              "road": 200,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_PowerIslands.tga",
+              "forward": false,
+              "exitTime": 1000000.0,
+              "b": "0",
+              "turnText": "Power Islands Reverse",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 217,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_SeafoamCircuit.tga",
+              "forward": false,
+              "exitTime": 0.6388957938424243,
+              "b": "0",
+              "turnText": "Seafoam Circuit",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 201,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.8003178564,
+        "m_roadTime2": 0.8487448528,
+        "m_roadId": 201,
+        "m_markerId": 2010000,
+        "forward": [
+          {
+            "option": {
+              "road": 220,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_PowerIslands.tga",
+              "forward": false,
+              "exitTime": 0.8487448527822608,
+              "b": "0",
+              "turnText": "Power Islands",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 201,
+              "alt": 265,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_SeafoamCircuit.tga",
+              "forward": true,
+              "exitTime": 1000000.0,
+              "b": "0",
+              "turnText": "Seafoam Circuit",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.8871553035,
+        "m_roadTime2": 0.9218044436,
+        "m_roadId": 201,
+        "m_markerId": 2010001,
+        "forward": [],
+        "reverse": [
+          {
+            "option": {
+              "road": 201,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_SeafoamCircuit.tga",
+              "forward": false,
+              "exitTime": 1000000.0,
+              "b": "0",
+              "turnText": "Seafoam Circuit Reverse",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 219,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_PowerIslands.tga",
+              "forward": false,
+              "exitTime": 0.8871553035487523,
+              "b": "0",
+              "turnText": "Power Islands",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.2807671807,
+        "m_roadTime2": 0.3113393719,
+        "m_roadId": 201,
+        "m_markerId": 2010002,
+        "forward": [
+          {
+            "option": {
+              "road": 201,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_SeafoamCircuit.tga",
+              "forward": true,
+              "exitTime": 1000000.0,
+              "b": "0",
+              "turnText": "Seafoam Circuit Forward",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 222,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_WaterfallBridge.tga",
+              "forward": false,
+              "exitTime": 0.3113393719498845,
+              "b": "0",
+              "turnText": "Jungle",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.3515634156,
+        "m_roadTime2": 0.3855021433,
+        "m_roadId": 201,
+        "m_markerId": 2010003,
+        "forward": [],
+        "reverse": [
+          {
+            "option": {
+              "road": 221,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_WaterfallBridge.tga",
+              "forward": false,
+              "exitTime": 0.3515634155543239,
+              "b": "0",
+              "turnText": "Jungle",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 201,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_SeafoamCircuit.tga",
+              "forward": false,
+              "exitTime": 1000000.0,
+              "b": "0",
+              "turnText": "Seafoam Circuit Reverse",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 202,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.0654000029,
+        "m_roadTime2": 0.3242462161,
+        "m_roadId": 202,
+        "m_markerId": 2020000,
+        "forward": [],
+        "reverse": [
+          {
+            "option": {
+              "road": 213,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_CalderaCruiser.tga",
+              "forward": true,
+              "exitTime": 0.06540000292360774,
+              "b": "0",
+              "turnText": "Caldera Cruiser",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 214,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_CalderaCruiser.tga",
+              "forward": false,
+              "exitTime": 0.06540000292360774,
+              "b": "0",
+              "turnText": "Caldera Cruiser Reverse",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.7075163394,
+        "m_roadTime2": 0.9405262165,
+        "m_roadId": 202,
+        "m_markerId": 2020001,
+        "forward": [
+          {
+            "option": {
+              "road": 216,
+              "alt": 263,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.940526216490604,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 203,
+    "roadIsPaddock": true,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.0454000014,
+        "m_roadTime2": 0.8012333572,
+        "m_roadId": 203,
+        "m_markerId": 2030000,
+        "forward": [
+          {
+            "option": {
+              "road": 193,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.8012333572119577,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 204,
+    "roadIsPaddock": true,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.2772333416,
+        "m_roadTime2": 0.7722333265,
+        "m_roadId": 204,
+        "m_markerId": 2040000,
+        "forward": [
+          {
+            "option": {
+              "road": 201,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.7722333265453667,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [
+          {
+            "option": {
+              "road": 205,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.2772333415955307,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 205,
+    "roadIsPaddock": true,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.39975,
+        "m_roadTime2": 0.47175,
+        "m_roadId": 205,
+        "m_markerId": 2050000,
+        "forward": [
+          {
+            "option": {
+              "road": 204,
+              "alt": 263,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.4717499999999983,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 205,
+              "alt": 262,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 1000000.0,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.4407091089,
+        "m_roadTime2": 0.838775,
+        "m_roadId": 205,
+        "m_markerId": 2050001,
+        "forward": [
+          {
+            "option": {
+              "road": 201,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": false,
+              "exitTime": 0.8387749999999987,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 208,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.9582602121,
+        "m_roadTime2": 0.9927060512,
+        "m_roadId": 208,
+        "m_markerId": 2080000,
+        "forward": [
+          {
+            "option": {
+              "road": 222,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_SeafoamCircuit.tga",
+              "forward": true,
+              "exitTime": 0.9927060511979591,
+              "b": "0",
+              "turnText": "Seafoam Circuit Reverse",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 221,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_SeafoamCircuit.tga",
+              "forward": true,
+              "exitTime": 0.9927060511979591,
+              "b": "0",
+              "turnText": "Seafoam Circuit Forward",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      },
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.0086306126,
+        "m_roadTime2": 0.045770968,
+        "m_roadId": 208,
+        "m_markerId": 2080001,
+        "forward": [],
+        "reverse": [
+          {
+            "option": {
+              "road": 224,
+              "alt": 263,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_BigMountain.tga",
+              "forward": true,
+              "exitTime": 0.008630612587755103,
+              "b": "0",
+              "turnText": "Epic KOM",
+              "d": false
+            }
+          },
+          {
+            "option": {
+              "road": 225,
+              "alt": 262,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_RuinsWaterfall.tga",
+              "forward": true,
+              "exitTime": 0.008630612587755103,
+              "b": "0",
+              "turnText": "Mayan Loop",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 209,
+    "roadIsPaddock": true,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.3175333428,
+        "m_roadTime2": 0.7182767283,
+        "m_roadId": 209,
+        "m_markerId": 2090000,
+        "forward": [
+          {
+            "option": {
+              "road": 205,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.7182767283319338,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 210,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.01,
+        "m_roadTime2": 0.7460333261,
+        "m_roadId": 210,
+        "m_markerId": 2100000,
+        "forward": [
+          {
+            "option": {
+              "road": 192,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": false,
+              "exitTime": 0.7460333260625713,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [
+          {
+            "option": {
+              "road": 195,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.01,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 211,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.01,
+        "m_roadTime2": 0.99,
+        "m_roadId": 211,
+        "m_markerId": 2110000,
+        "forward": [
+          {
+            "option": {
+              "road": 196,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": false,
+              "exitTime": 0.99,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [
+          {
+            "option": {
+              "road": 195,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": false,
+              "exitTime": 0.01,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 212,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.01,
+        "m_roadTime2": 0.99,
+        "m_roadId": 212,
+        "m_markerId": 2120000,
+        "forward": [
+          {
+            "option": {
+              "road": 196,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.99,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [
+          {
+            "option": {
+              "road": 195,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": false,
+              "exitTime": 0.01,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 213,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.01,
+        "m_roadTime2": 0.99,
+        "m_roadId": 213,
+        "m_markerId": 2130000,
+        "forward": [
+          {
+            "option": {
+              "road": 196,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.99,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [
+          {
+            "option": {
+              "road": 202,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.01,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 214,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.01,
+        "m_roadTime2": 0.99,
+        "m_roadId": 214,
+        "m_markerId": 2140000,
+        "forward": [
+          {
+            "option": {
+              "road": 202,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.99,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [
+          {
+            "option": {
+              "road": 196,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": false,
+              "exitTime": 0.01,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 215,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.01,
+        "m_roadTime2": 0.7408333259,
+        "m_roadId": 215,
+        "m_markerId": 2150000,
+        "forward": [
+          {
+            "option": {
+              "road": 200,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": false,
+              "exitTime": 0.7408333259076214,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [
+          {
+            "option": {
+              "road": 202,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": false,
+              "exitTime": 0.01,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 216,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.01,
+        "m_roadTime2": 0.7692666601,
+        "m_roadId": 216,
+        "m_markerId": 2160000,
+        "forward": [
+          {
+            "option": {
+              "road": 200,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.7692666600883235,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [
+          {
+            "option": {
+              "road": 202,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": false,
+              "exitTime": 0.01,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 217,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.01,
+        "m_roadTime2": 0.7139333251,
+        "m_roadId": 217,
+        "m_markerId": 2170000,
+        "forward": [
+          {
+            "option": {
+              "road": 200,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.7139333251059304,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [
+          {
+            "option": {
+              "road": 194,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": false,
+              "exitTime": 0.01,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 218,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.01,
+        "m_roadTime2": 0.8032999944,
+        "m_roadId": 218,
+        "m_markerId": 2180000,
+        "forward": [
+          {
+            "option": {
+              "road": 200,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": false,
+              "exitTime": 0.8032999944359248,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [
+          {
+            "option": {
+              "road": 194,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": false,
+              "exitTime": 0.01,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 219,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.055033335,
+        "m_roadTime2": 0.9426999986,
+        "m_roadId": 219,
+        "m_markerId": 2190000,
+        "forward": [
+          {
+            "option": {
+              "road": 201,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.9426999985903598,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [
+          {
+            "option": {
+              "road": 194,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.05503333497345449,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 220,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.01,
+        "m_roadTime2": 0.99,
+        "m_roadId": 220,
+        "m_markerId": 2200000,
+        "forward": [
+          {
+            "option": {
+              "road": 201,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": false,
+              "exitTime": 0.99,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [
+          {
+            "option": {
+              "road": 194,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.01,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 221,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.0075,
+        "m_roadTime2": 0.9925,
+        "m_roadId": 221,
+        "m_markerId": 2210000,
+        "forward": [
+          {
+            "option": {
+              "road": 201,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.9924999999999999,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [
+          {
+            "option": {
+              "road": 208,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": false,
+              "exitTime": 0.007500000000000001,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 222,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.0075,
+        "m_roadTime2": 0.9925,
+        "m_roadId": 222,
+        "m_markerId": 2220000,
+        "forward": [
+          {
+            "option": {
+              "road": 201,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": false,
+              "exitTime": 0.9924999999999999,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [
+          {
+            "option": {
+              "road": 208,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": false,
+              "exitTime": 0.007500000000000001,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 223,
+    "roadIsPaddock": true,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.0385000011,
+        "m_roadTime2": 0.9459333317,
+        "m_roadId": 223,
+        "m_markerId": 2230000,
+        "forward": [
+          {
+            "option": {
+              "road": 193,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.9459333317220304,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 224,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.0219414363,
+        "m_roadTime2": 0.8019599971,
+        "m_roadId": 224,
+        "m_markerId": 2240000,
+        "forward": [
+          {
+            "option": {
+              "road": 35,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.8019599971383485,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [
+          {
+            "option": {
+              "road": 208,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.021941436260251464,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 225,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.0120214311,
+        "m_roadTime2": 0.8452199978,
+        "m_roadId": 225,
+        "m_markerId": 2250000,
+        "forward": [
+          {
+            "option": {
+              "road": 35,
+              "alt": 265,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_WaterfallBridge.tga",
+              "forward": false,
+              "exitTime": 0.8452199977829967,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "reverse": [
+          {
+            "option": {
+              "road": 208,
+              "alt": 265,
+              "turnFilePath": "UI/WhiteOrangeTheme/HUD/Route_Navigation/Route_Select_WaterfallBridge.tga",
+              "forward": true,
+              "exitTime": 0.0120214,
+              "b": "0",
+              "turnText": "",
+              "d": false
+            }
+          }
+        ],
+        "b": 0
+      }
+    ]
+  },
+  {
+    "id": 226,
+    "roadIsPaddock": true,
+    "intersections": [
+      {
+        "type": "ENTITY_TYPE_INTERSECTIONMARKER",
+        "m_roadTime1": 0.312966676,
+        "m_roadTime2": 0.7194761626,
+        "m_roadId": 226,
+        "m_markerId": 2260000,
+        "forward": [
+          {
+            "option": {
+              "road": 205,
+              "alt": 265,
+              "turnFilePath": "",
+              "forward": true,
+              "exitTime": 0.7194761626161165,
+              "b": "0",
+              "turnText": "",
               "d": false
             }
           }
