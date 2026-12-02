@@ -265,7 +265,9 @@ export async function processRoute(courseId, routeId, laps, distance, includeLoo
     }
     routeInfo.routeFullData.lapNodes = lapNodes;
     const penExitDistance = await measurePenExit(routeInfo);
-    routeInfo.routeFullData.meta.penExitDistance = penExitDistance;
+    if (routeInfo.routeFullData.meta) {
+        routeInfo.routeFullData.meta.penExitDistance = penExitDistance;
+    }
     console.log(routeInfo)
     //debugger
     return routeInfo;
