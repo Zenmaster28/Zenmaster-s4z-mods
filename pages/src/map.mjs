@@ -281,7 +281,7 @@ export class MapAthlete extends MapEntity {
                 const c = this.chats[0][0];
                 name = `${c.firstName[0]}.${c.lastName}`;
             } else {
-                debugger;
+                //debugger;
                 name = `ID: ${state.athleteId}`;
             }
             const avatar = athlete?.avatar ?

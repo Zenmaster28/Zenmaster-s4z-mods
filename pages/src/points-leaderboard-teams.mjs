@@ -98,7 +98,7 @@ if (importDrsSaveButton) {
                     };
                 } else {
                     console.warn("Missing team data!")
-                    debugger
+                    //debugger
                 };
             };            
         }

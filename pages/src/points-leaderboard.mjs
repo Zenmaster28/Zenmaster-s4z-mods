@@ -619,7 +619,7 @@ async function scoreResults(eventResults, currentEventConfig, lastSegment=false)
         if (currentEventConfig) {
             segmentRepeat = segRes ? currentEventConfig.segments.find(x => x.segmentId == segRes.segmentId && x.repeat == segRes.repeat) : []
             if (!segmentRepeat) {
-                debugger
+                //debugger
             }
             const overrideConfig = settings.configOverride ? JSON.parse(settings.configOverride) : null;
             if (overrideConfig?.eventSubgroupId == currentEventConfig.eventSubgroupId) {
