@@ -2330,7 +2330,12 @@ export class SauceElevationProfile {
                                                     if (this.eventPowerups[0].powerups[nextArchId]) {
                                                         puImgs += `<img src="/pages/images/powerups/${this.eventPowerups[0].powerups[nextArchId]}.svg" class="puImg">`
                                                     } else {
-                                                        puImgs += '&nbsp<img src="/pages/images/powerups/BONUS_XP_LIGHT.svg" class="puImg">'
+                                                        puImgs += `
+                                                            &nbsp<img src="/pages/images/powerups/LIGHTNESS.svg" class="puImg">
+                                                            &nbsp<img src="/pages/images/powerups/DRAFTBOOST.svg" class="puImg">
+                                                            &nbsp<img src="/pages/images/powerups/AERO.svg" class="puImg">
+                                                        `
+                                                        //puImgs += '&nbsp<img src="/pages/images/powerups/BONUS_XP_LIGHT.svg" class="puImg">'
                                                     }
                                                 } else if (this.eventPowerups[0].type == "nopowerups") {
                                                     puImgs += '&nbsp<img src="/pages/images/powerups/BONUS_XP_LIGHT.svg" class="puImg">'
