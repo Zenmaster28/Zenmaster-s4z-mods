@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html class="settings-page" tabindex="0" data-settings-key="elevation-segments-settings-v2">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+        <meta name="apple-mobile-web-app-capable" content="yes"/>
+        <!--
+        <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline';"/>
+        -->
+        <title>Elevation - Theme designer</title>
+        <!--
+        <script src="/pages/src/preloads.js"></script>
+        -->
+        <link id="favicon" rel="shortcut icon" href="/pages/images/favicon.png"/>
+        <link rel="stylesheet" href="/pages/css/common.css"/>
+        <link rel="stylesheet" href="./css/elevation-segments-v2.css"/>
+
+        <script type="module">
+            import * as Common from '/pages/src/common.mjs';
+            const settings = Common.settingsStore.get();
+            
+            import * as Elevation from './src/elevation-v2.mjs';
+            import {settingsMain} from './src/geo-v2.mjs';
+            import {themeColorRanges} from './src/elevation-v2.mjs';
+            settingsMain();
+            const worldList = await Common.getWorldList();     
+            function createElevationProfile() {
+                const defaults = settings;
+                const el = document.querySelector('.elevation-profile');
+                el.style.setProperty('--profile-height', 1);
+                
+                const elOptions = Object.fromEntries(
+                    Object.entries(defaults).map(([key, value]) => [
+                        key,
+                        settings[key] ?? value
+                    ])
+                );
+                elOptions.el = el;
+                elOptions.worldList = worldList;
+                elOptions.preferRoute = true;
+                elOptions.showXaxis = false;
+                elOptions.showSegmentStart = false;
+                elOptions.showSegmentFinish = false;
+                elOptions.showPowerupArches = false;
+                elOptions.segmentShading = "none";
+                elOptions.zoomClickAndDrag = false;
+                elOptions.showElevationMaxLine = false;
+                
+                return new Elevation.SauceElevationProfile(elOptions);
+            }
+            const elPreview = createElevationProfile()
+            window.elPreview = elPreview
+            elPreview.setRoute(2878180967)
+            function rgbToHex(rgb) {
+                //console.log("rgb", rgb)
+                return '#' + rgb
+                    .map(v => v.toString(16).padStart(2, '0'))
+                    .join('');
+                //debugger
+                /*
+                const [r, g, b] = rgb.match(/\d+/g).map(Number);
+
+                return '#' + [r, g, b]
+                    .map(v => v.toString(16).padStart(2, '0'))
+                    .join('');
+                    */
+            };
+            const selectTheme = document.getElementById("selectTheme");
+            function getThemes() {                
+                let selectOutput = '<select id="themes"><option value="custom">Custom</option>';
+                    
+                for (let theme of themeColorRanges) {
+                    selectOutput += `<option value="${theme.id}">${theme.name}</option>`
+                }
+                selectOutput += "</select>";
+                selectOutput += `<button id="saveButton">Save</button>`
+                selectTheme.innerHTML = selectOutput;
+                //debugger
+                const customTheme = Common.settingsStore.get("customTheme");
+                if (customTheme) {
+                    const customSettings = JSON.parse(customTheme);                
+                    buildTheme(customSettings, {custom: true});
+                } else {
+                    buildTheme(null, {custom: false});
+                }
+                document.getElementById("saveButton").addEventListener("click", () => {
+                    const table = document.getElementById("tableBuilder");
+                    let themeSettings = [];
+                    for (let row of table.rows) {
+                        const rowData = {
+                            min: row.cells[0].querySelector('input').value,
+                            color: row.cells[1].querySelector('input').value                            
+                        }
+                        themeSettings.push(rowData)
+                    }
+                    Common.settingsStore.set("customTheme", JSON.stringify(themeSettings));
+                    document.getElementById("themes").value = "custom";
+                })
+            }            
+            getThemes();
+            selectTheme.addEventListener("change", () => {
+                const selectedValue = document.getElementById("themes").value;
+                let theme = themeColorRanges.find(x => x.id === selectedValue);
+                const custom = selectedValue === "custom";
+                if (custom) {
+                    theme = JSON.parse(Common.settingsStore.get("customTheme"));
+                }
+                if (theme) {
+                    buildTheme(theme, {custom: custom});
+                }
+                //debugger
+            })
+            function buildTheme(theme, {custom=false}) {
+                console.log("theme", theme)
+                const themeBuilder = document.getElementById("themeBuilder");
+                if (!theme) {
+                    theme = themeColorRanges.find(x => x.id === "vv");
+                }
+                
+                let tableBuilder = '<table id="tableBuilder">';
+                if (custom) {
+                    for (const range of theme) {
+                        tableBuilder += `<tr>
+                                            <td><input type="number" value="${range.min}" step="0.5"></td>
+                                            <td><input type="color" value="${range.color}"</td>
+                                            <td><input type="text" value="${range.color}"</td>
+                                        </tr>`
+                    }
+                } else {
+                    for (let i = 0; i < theme.ranges.length; i++) {
+                        const range = theme.ranges[i];
+                        //debugger
+                        tableBuilder += `<tr>
+                                            <td><input type="number" value="${range.min * 100}" step="0.5"></td>
+                                            <td><input type="color" value="${rgbToHex([range.r, range.g, range.b])}"</td>
+                                            <td><input type="text" value="${rgbToHex([range.r, range.g, range.b])}"</td>
+                                        </tr>`
+                    };
+                }
+                tableBuilder += "</table>";
+                themeBuilder.innerHTML = tableBuilder;
+                
+                document.getElementById("tableBuilder").addEventListener('input', e => {
+                    const row = e.target.closest('tr');
+                    if (!row) return;
+
+                    const gradeInput = row.cells[0].querySelector('input');
+                    const colorInput = row.cells[1].querySelector('input');
+                    const textInput = row.cells[2].querySelector('input');
+
+                    if (e.target === colorInput) {
+                        textInput.value = colorInput.value;
+                        textInput.style.backgroundColor = '';
+                    }
+                    else if (e.target === textInput) {
+                        if (/^#[0-9a-f]{6}$/i.test(textInput.value)) {
+                            colorInput.value = textInput.value;
+                            textInput.style.backgroundColor = '';
+                            textInput.title = "";
+                        }
+                        else {
+                            textInput.style.backgroundColor = '#ffcccc';
+                            textInput.title = 'Enter a valid hex color (e.g. #ff0000)';
+                            console.warn("ignoring bad color")
+                            return;
+                        }
+                    } else if (e.target === gradeInput) {
+                        const value = Number(gradeInput.value);
+
+                        if (gradeInput.value.trim() === '' || !Number.isFinite(value)) {
+                            gradeInput.style.backgroundColor = '#ffcccc';
+                            gradeInput.title = 'Enter a valid number';
+                            return;
+                        }
+
+                        const prevRow = row.previousElementSibling;
+                        const nextRow = row.nextElementSibling;
+
+                        const prevValue = prevRow
+                            ? Number(prevRow.cells[0].querySelector('input').value)
+                            : -Infinity;
+
+                        const nextValue = nextRow
+                            ? Number(nextRow.cells[0].querySelector('input').value)
+                            : Infinity;
+
+                        if (value < prevValue || value > nextValue) {
+                            gradeInput.style.backgroundColor = '#ffcccc';
+                            gradeInput.title = `Value must be greater than ${prevValue} and less than ${nextValue}`;
+                            return;
+                        }
+
+                        gradeInput.style.backgroundColor = '';
+                        gradeInput.title = '';
+                    }
+                    const table = document.getElementById("tableBuilder");
+                    let themeSettings = [];
+                    for (let row of table.rows) {
+                        const rowData = {
+                            min: row.cells[0].querySelector('input').value,
+                            color: row.cells[1].querySelector('input').value                            
+                        }
+                        themeSettings.push(rowData)
+                    }
+                    elPreview.colorScheme = "custom";
+                    elPreview.showElevationMaxLine = false;
+                    elPreview.customTheme = JSON.stringify(themeSettings);
+                    elPreview.updateColorStops();
+                });
+                const table = document.getElementById("tableBuilder");
+                const cell = table.rows[0].cells[1];
+                cell.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            function loadColorSchemes(theme) {
+                const form = document.getElementById("colorRangeForm");
+                const vv = themeColorRanges.find(x => x.id === "vv");
+                for (let i = 0; i < form.children.length; i++) {
+                    const child = form.children[i];
+                    //debugger
+                    child.children[1].value = vv.ranges[i].min * 100;
+                    child.children[2].value = rgbToHex(`${vv.ranges[i].r}, ${vv.ranges[i].g}, {${vv.ranges[i].b}}`);
+                    child.children[3].value = rgbToHex(`${vv.ranges[i].r}, ${vv.ranges[i].g}, {${vv.ranges[i].b}}`);
+                }
+                //debugger
+            }
+            //loadColorSchemes();
+        </script>
+    </head>
+    <body>
+        <div id="titlebar">
+            <header>
+                <div class="logo"><img src="/pages/images/icon128.png"/></div>
+                <div class="title">Elevation with Segments - Theme designer</div>
+                <div class="filler"></div>
+                <div class="buttons">
+                    <div title="Close this window" class="button close electron-only"><ms>close</ms></div>
+                </div>
+            </header>
+        </div>
+        <div id="colorBuilder">
+            <div id="rangeSelection">
+                <div id="selectTheme"></div>
+                <div id="themeBuilder"></div>
+            </div>
+            <div id="unZoom" class="hidden"><ms>zoom_out_map</ms>Zoom Out<ms>zoom_out_map</ms></div>
+            <div id="elPreview" class="elevation-profile">
+            </div>
+        </div>
+        <div id="settings">
+            <form id="colorRangeForm" class="section">
+                
+            </form>
+            <div id="bmac">
+                <a href="https://www.buymeacoffee.com/zenmaster28" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-violet.png" alt="Buy Me A Coffee" style="height: 30px !important;width: 108px !important;" ></a>
+            </div>
+        </div>
+    </body>
+</html>

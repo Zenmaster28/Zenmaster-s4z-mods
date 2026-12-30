@@ -1965,6 +1965,12 @@ export const pins = [
         "name": "Maple Leaf",
         "width": 28,
         "path": "path://M 29.9,44.3 l -0.45,-8.63 a 0.95,0.95 0 0 1 1.11,-0.98 l 8.59,1.51 l -1.16,-3.20 a 0.65,0.65 0 0 1 0.20,-0.73 l 9.41,-7.62 l -2.12,-0.99 a 0.65,0.65 0 0 1 -0.34,-0.79 l 1.86,-5.72 l -5.42,1.15 a 0.65,0.65 0 0 1 -0.73,-0.38 l -1.05,-2.47 l -4.23,4.54 a 0.65,0.65 0 0 1 -1.11,-0.57 l 2.04,-10.52 l -3.27,1.89 a 0.65,0.65 0 0 1 -0.91,-0.27 l -3.32,-6.52 l -3.32,6.52 a 0.65,0.65 0 0 1 -0.91,0.27 l -3.27,-1.89 l 2.04,10.52 a 0.65,0.65 0 0 1 -1.11,0.57 l -4.23,-4.54 l -1.05,2.47 a 0.65,0.65 0 0 1 -0.73,0.38 l -5.42,-1.15 l 1.86,5.72 a 0.65,0.65 0 0 1 -0.34,0.79 l -2.12,0.99 l 9.41,7.62 a 0.65,0.65 0 0 1 0.20,0.73 l -1.16,3.20 l 8.59,-1.51a 0.95,0.95 0 0 1 1.11,0.98l -0.45,8.63 Z M 28.15,44 h 1.7 v 55 h -1.7 z"
+    },
+    {
+        "name": "New Sauce",
+        "width": 28,
+        //"path": 'path://M87.084,192 c-0.456-5.272-0.688-10.6-0.688-16 C86.404,78.8,162.34,0,256.004,0 s169.6,78.8,169.6,176 c0,5.392-0.232,10.728-0.688,16 h0.688 c0,96.184-169.6,320-169.6,320 s-169.6-223.288-169.6-320 H87.084z M256.004,224 c36.392,1.024,66.744-27.608,67.84-64 c-1.096-36.392-31.448-65.024-67.84-64 c-36.392-1.024-66.744,27.608-67.84,64 C189.26,196.392,219.612,225.024,256.004,224z'
+        "path": 'M-4.583,38.4 c-0.0912-1.0544-0.1376-2.12-0.1376-3.2 C-4.3192,15.76,10.868,0,29.6008,0 s33.92,15.76,33.92,35.2 c0,1.0784-0.0464,2.1456-0.1376,3.2 h0.1376 c0,19.2368-33.92,64-33.92,64 s-33.92-44.6576-33.92-64 h0.1376 z M29.6008,44.8 c7.2784,0.2048,13.3488-5.5216,13.568-12.8 c-0.2192-7.2784-6.2896-13.0048-13.568-12.8 c-7.2784-0.2048-13.3488,5.5216-13.568,12.8 C16.252,38.2784,22.3224,45.0048,29.6008,44.8z'
     }
 
 ];
@@ -2250,9 +2256,12 @@ export function getEventPowerups(sg) {
         5: 'AERO',
         6: 'NINJA',
         7: 'STEAMROLLER',
-        8: 'ANVIL'
+        8: 'ANVIL',
+        9: 'COFFEE_STOP',
+        10: 'BOOST',
+        15: 'NONE'
     }
-    const customPowerups = sg?.allTags.filter(tag => tag.includes('powerup'))    
+    const customPowerups = sg?.allTags.filter(tag => tag.includes('powerup') && !tag.includes('starting_powerup'))    
     if (customPowerups?.length > 0) {
         for (let powerupType of customPowerups) {
             let powerUps = {};
@@ -2267,18 +2276,25 @@ export function getEventPowerups(sg) {
                 for (let i = 0; i < puPairs.length; i += 2) {
                     const puKey = puList[puPairs[i]]
                     const puValue = parseInt(puPairs[i + 1])
-                    puResult[puKey] = puValue
+                    if (puKey) {
+                        puResult[puKey] = puValue
+                    }
                 }
             } else if (powerUps.type == "arch_powerup") { // powerups are designated at returned arches
                 const puPairs = customPU[1].replace(/"/g, '').split(",")
                 for (let i = 0; i < puPairs.length; i += 2) {
                     const puKey = puPairs[i];
                     const puValue = puList[puPairs[i + 1]]
-                    puResult[puKey] = puValue
+                    if (puKey) {
+                        puResult[puKey] = puValue
+                    }
                 }
             }
+            
             powerUps.powerups = puResult  
             eventPowerUps.push(powerUps)      
+            
+            //debugger
         }
     } else if (sg?.rulesId & 1 == 1 || sg?.eventType == "TIME_TRIAL" || sg?.eventType == "TEAM_TIME_TRIAL") { // bitwise rule 1 match or iTT / TTT
         let powerUps = {
@@ -2299,6 +2315,7 @@ export function getEventPowerups(sg) {
         eventPowerUps.push(powerUps)
         //powerUps.type = "standard"        
     }
+    console.log("eventPowerups", eventPowerUps)
     return eventPowerUps
     //return powerUps;
 }
@@ -7778,4 +7795,82 @@ export function getPointsAtDistanceIntervals(road, intervalMeters) {
         points[i].distFromLastPoint = distFromLastPoint
     }
     return points;
+}
+
+export async function validateSegments(id, {prelude}) {
+    const sauceRoute = await common.getRoute(id, {prelude});
+    if (!sauceRoute) {
+        return null;
+    };
+    const courseSegments = await common.rpc.getCourseSegments(sauceRoute.courseId);
+    const allOneWaySegments = [];
+    const newArches = [];
+    const epsilon = 0.004;
+    const counts = new Map();
+    for (const seg of courseSegments) {
+        counts.set(seg.archId, (counts.get(seg.archId) ?? 0) + 1);
+    }
+    const oneWaySegments = courseSegments.filter(x => counts.get(x.archId) === 1);
+    const lapSectIdx = sauceRoute.sections.findIndex(x => !x.leadin && !x.weld);
+    const routeLapStartIndex = sauceRoute.curvePath.nodes.findIndex(x => x.index === lapSectIdx);
+    const preludeDist = sauceRoute.distances[routeLapStartIndex];
+    for (const seg of oneWaySegments) {
+        seg.reverse = !seg.reverse;
+        seg.archOnly = true;
+        //seg.id = `fake-${seg.id}`        
+        allOneWaySegments.push(seg);
+    }
+    for (let i = 0; i < sauceRoute.sections.length; i++) {
+        const section = sauceRoute.sections[i];
+    const sectionArches = allOneWaySegments.filter(x =>
+            x.roadId === section.roadId &&
+            x.reverse === section.reverse &&
+            x.roadFinish <= section.end + epsilon &&
+            x.roadFinish >= section.start - epsilon
+        )        
+        if (sectionArches.length > 0) {
+            for (const arch of sectionArches) {
+                const archDistFromSectionStart = section.reverse ?
+                    section.roadCurvePath.distanceBetweenRoadPercents(arch.roadFinish, section.end, epsilon) / 100 :
+                    section.roadCurvePath.distanceBetweenRoadPercents(section.start, arch.roadFinish, epsilon) / 100;
+                const preludeOffset = section.leadin ? preludeDist : 0;
+                newArches.push({
+                    name: arch.name,
+                    segmentId: arch.id,
+                    offset: Number((section.blockOffsetDistance + archDistFromSectionStart - preludeOffset).toFixed(2)),
+                    givesPowerUp: arch.givesPowerUp,
+                    leadinOnly: section.leadin === true,
+                    weldOnly: section.weld === true
+                })
+            }
+        }
+    }
+    const segmentsToRemove = [];
+    for (const segment of sauceRoute.segments) {        
+        const thisSegment = courseSegments.find(x => x.id === segment.id);
+        if (thisSegment && thisSegment.loop) {
+            const segmentFinishSection = sauceRoute.sections.find(x => 
+                thisSegment.roadId === x.roadId &&
+                x.blockOffsetDistance - 10 <= segment.offset + segment.distance &&
+                x.blockOffsetDistance + x.distance + 10 >= segment.offset + segment.distance)
+            if (!segmentFinishSection) {
+                console.warn("Possible invalid loop segment", segment)
+                const segmentIdx = sauceRoute.segments.indexOf(segment);
+                segmentsToRemove.push(segmentIdx);
+            }
+        }
+    }
+    if (segmentsToRemove.length > 0) {
+        console.log("Cleaning up invalid loop segments");
+        for (const seg of segmentsToRemove) {
+            sauceRoute.segments.splice(seg, 1)
+        }
+        //debugger
+    }
+    if (newArches.length > 0) {
+        console.warn("newArches", newArches)
+        sauceRoute.arches.push(...newArches)
+        //debugger
+    }
+    return sauceRoute
 }

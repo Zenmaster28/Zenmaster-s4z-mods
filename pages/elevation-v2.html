@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html tabindex="0" class="" data-settings-key="elevation-segments-settings-v2">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+        <meta name="apple-mobile-web-app-capable" content="yes"/>
+        <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'unsafe-eval';"/>
+
+        <title>Elevation with Segments</title>
+
+        <script src="/pages/src/preloads.js"></script>
+
+        <link rel="preconnect" href="https://www.sauce.llc"/>
+        <link rel="manifest" href="/pages/geo-manifest.json"/>
+        <link id="favicon" rel="shortcut icon" href="/pages/images/favicon.png"/>
+        <link rel="stylesheet" href="/pages/css/common.css"/>
+        <link rel="stylesheet" href="/pages/css/geo.css"/>
+        <link rel="stylesheet" href="./css/elevation-segments-v2.css"/>
+
+        <script type="module">
+            import {main} from './src/geo-v2.mjs';
+            main();
+        </script>
+    </head>
+    <body class="transparent-bg">
+        <div id="titlebar">
+            <header>
+                <div class="logo"><img src="/pages/images/icon128.png"/></div>
+                <div class="title">Elevation with Segments</div>
+                <div class="course"><select required name="course"></select></div>
+                <div class="route"><select required name="route"></select></div>
+                <div class="filler"></div>
+                <div class="buttons">
+                    <a class="button" onClick="window.location.reload()" title="Reload">&#x21bb;</a>
+                    <a class="button open-settings" href="elevation-segments-v2-settings.html?width=1000&height=775&child-window"
+                    
+                       title="Open settings" target="elevation-segments-settings"><ms>settings</ms></a>
+                       <a class="button open-settings" href="elevation-segments-v2-settings.html?width=1000&height=775&child-window&tab=pins" 
+                        title="Open pin settings" target="elevation-segments-settings">&#x1F4CD;</a>
+                        <a class="button open-settings" href="elevation-segments-v2-settings.html?width=1000&height=775&child-window&tab=zoom" 
+                        title="Open zoom settings" target="elevation-segments-settings"><ms>zoom_in_map</ms></a>
+                       <!--
+                    <a class="button open-settings" href="elevation-segments-pins.html?width=900&height=775&child-window" 
+                        title="Open pin settings window" target="elevation-segments-pins">&#x1F4CD;</a>
+                -->
+                    <div title="Minimize" class="button minimize electron-only"><ms>minimize</ms></div>
+                    <div title="Close this window" class="button close electron-only"><ms>close</ms></div>
+                </div>
+            </header>
+        </div>
+        <div id="content">
+            <div id="infoPane">
+                <div id="unZoom" class="hidden"><ms>zoom_out_map</ms>Zoom Out<ms>zoom_out_map</ms></div>
+                <div id="nextSegmentDiv" class="myField"></div>
+            </div>
+            <div class="fields"></div>
+            <div id="elChart" class="elevation-profile"></div>
+            <div id="chartContextMenu" class="context-menu">
+                <div class="context-menu-item" data-action="addPOI">
+                    Add POI
+                </div>
+            </div>
+        </div>
+        <div id="hintbar">
+            <div class="hint"></div>
+        </div>
+    </body>
+</html>
