@@ -518,6 +518,13 @@ export class SauceElevationProfile {
             this.routeId = null;
             return;
         }
+        if (this.route.routeId === 999999999) {
+            this.zenCustomRouteTs = this.route.ts;
+            this.zenCustomRoute = true;
+        } else {
+            this.zenCustomRouteTs = null;
+            this.zenCustomRoute = false;
+        }
         //debugger
         /*
         const segmentIds = new Set(this.route.segments.map(x => x.id)
@@ -1490,7 +1497,7 @@ export class SauceElevationProfile {
     }
 
     async _renderAthleteStates(states, force) {
-        const watching = states.find(x => x.athleteId === this.watchingId);
+        const watching = states.find(x => x.athleteId === this.watchingId);        
         if (!watching && (this.courseId == null || (!this.road && !this.route))) {
             return;
         } else if (watching) {
@@ -1498,7 +1505,11 @@ export class SauceElevationProfile {
                 await this.setCourse(watching.courseId);
             }
             if (this.preferRoute) {
-                if (watching.eventSubgroupId) {
+                const watchingData = Common.getAthleteDataCacheEntry(watching.athleteId);
+                if (watchingData?.zenCustomRoute && (this.route?.routeId != 999999999 || this.zenCustomRouteTs != watchingData.zenCustomRoute.ts)) {
+                    console.log("Setting custom route data")
+                    await this.setRoute(999999999, {prelude: false})
+                } else if (watching.eventSubgroupId) {
                     if (this.eventSubgroupId !== watching.eventSubgroupId) {
                         await this.setRoute(null, {eventSubgroupId: watching.eventSubgroupId});
                         //const segmentData = await this.setSegmentData();
@@ -1513,12 +1524,14 @@ export class SauceElevationProfile {
                         await this.setRoute(watching.routeId, {prelude});
                         //const segmentData = await this.setSegmentData();
                     }
-                } else {
-                    this.route = null;
-                    this.routeId = null;
+                } else {                    
+                    if (this.route?.routeId != 999999999) {
+                        this.route = null;
+                        this.routeId = null;
+                    }
                 }
             }
-            if (!this.routeId) {
+            if (!this.routeId && !this.zenCustomRoute) {
                 if (!this.road || this.road.id !== watching.roadId ||
                     this._roadReverse !== watching.reverse) {
                     await this.setRoad(watching.roadId, watching.reverse);
@@ -1864,6 +1877,21 @@ export class SauceElevationProfile {
 
     
     findMarkPosition(state) {
+        if (state.athleteId === this.watchingId && this.zenCustomRoute) {
+            const profileDistance = state.eventDistance;
+            const nearIdx = Common.binarySearchClosest(this._distances, profileDistance);
+            if (nearIdx === -1 || nearIdx == null) {
+                return;
+            }
+            const diff = profileDistance - this._distances[nearIdx];
+            let left;
+            if (diff >= 0) {
+                left = nearIdx;
+            } else {
+                left = nearIdx - 1;
+            }
+            return left + (profileDistance - this._distances[left]) / (this._distances[left + 1] - this._distances[left]);
+        }
         if (this.routeId != null) {
             let profileDistance;
             if (state.routeId !== this.routeId) {
@@ -1913,7 +1941,7 @@ export class SauceElevationProfile {
                         ((!sectionMatch.leadin && !sectionMatch.weld) ? preludeDist : 0) +
                         sectionMatch.blockOffsetDistance +
                         sectionMatch.roadCurvePath.distanceAtRoadTime(state.roadTime, 1/20) / 100;
-                }
+                }                
             } else if (state.routeDistance != null) {
                 // Adjust state.routeDistance prelude to match our visual prelude..
                 // Easiest way to think of this is we calculate the distance remaining
@@ -3089,7 +3117,7 @@ export class SauceElevationProfile {
     setPuImgs(arch) {
         let puImgs = ""
         //debugger
-        if (this.showPowerupArches && this.eventPowerups.length > 0 && this.eventPowerups[0].type != "nopowerups") { 
+        if (this.showPowerupArches && this.eventPowerups?.length > 0 && this.eventPowerups[0]?.type != "nopowerups") { 
             //debugger
             const archId = arch.segment.archId || 0;
             if (this.eventPowerups[0].type == "powerup_percent") {                                                
@@ -3105,7 +3133,7 @@ export class SauceElevationProfile {
                     <img src="/pages/images/powerups/AERO.svg" class="puImg">
                 `
             }
-        } else if (this.showPowerupArches && this.eventPowerups.length > 0 && this.eventPowerups[0].type === "nopowerups") {
+        } else if (this.showPowerupArches && this.eventPowerups?.length > 0 && this.eventPowerups[0]?.type === "nopowerups") {
             puImgs += '&nbsp<img src="/pages/images/powerups/BONUS_XP_LIGHT.svg" class="puImg">'
         }
         return puImgs;

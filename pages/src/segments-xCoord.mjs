@@ -6033,12 +6033,22 @@ function measureRoadSectionV2(section, courseId, allRoads) {
     return sectionLength;    
 }
 
-export function buildRouteData(route, courseId, courseRoads, worldMeta) {
+export async function buildRouteData(route, courseId, courseRoads, worldMeta) {
     let totalDistance = 0;
     route.manifestDistances = [];
+    route.sections = [];
+    route.segments = [];
+    route.arches = [];
     route.curvePath = new curves.CurvePath();
     route.roadSegments = [];
-    route.courseId = courseId;
+    route.courseId = courseId; 
+    route.routeId = 999999999;
+    route.meta = {
+        lapDistance: 0,
+        leadinDistance: 0,
+        weldDistance: 0
+    };
+    route.meta.checkpointSectionMap = new Map();
     //const worldList = await common.getWorldList();
     //const worldMeta = worldList.find(x => x.courseId === courseId);
     //const courseRoads = await common.getRoads(courseId);
@@ -6059,16 +6069,94 @@ export function buildRouteData(route, courseId, courseRoads, worldMeta) {
             rpEnd: x.end,
             actualStart: null
         });
-        totalDistance += segDist;
+        
         seg.reverse = x.reverse;
         seg.leadin = x.leadin;
         seg.roadId = x.roadId;
         for (const xx of seg.nodes) {
             xx.index = i;
         }
-        route.roadSegments.push(seg);   
+        route.roadSegments.push(seg);
+        route.sections.push({
+            blockOffsetDistance: totalDistance,
+            courseId: courseId,
+            distance: segDist,
+            end: x.end,
+            leadin: false,
+            marginEndDistance: 0, // do I need this?  I don't think so...
+            marginStartDistance: 0, // ditto
+            reverse: x.reverse,
+            roadCurvePath: seg,
+            //roadCurvePath: x.reverse ? seg.toReversed() : seg,
+            roadId: x.roadId,
+            start: x.start,
+            weld: false
+        })   
+        totalDistance += segDist;
         route.curvePath.extend(x.reverse ? seg.toReversed() : seg);
     }
+    const courseSegments = await common.rpc.getCourseSegments(route.courseId);
+    const epsilon = 0.004;
+    for (let i = 0; i < route.sections.length; i++) {
+        const section = route.sections[i];
+        const sectionSegments = section.reverse ? courseSegments.filter(x => 
+            !x.loop &&
+            x.roadId === section.roadId &&
+            x.reverse === section.reverse &&
+            x.roadStart <= section.end + epsilon &&
+            x.roadFinish >= section.start - epsilon
+        ) : courseSegments.filter(x => 
+            !x.loop &&
+            x.roadId === section.roadId &&
+            x.reverse === section.reverse &&
+            x.roadStart >= section.start - epsilon &&
+            x.roadFinish <= section.end + epsilon
+        )
+        if (sectionSegments.length > 0) {
+            for (const segment of sectionSegments) {
+                const segmentDistance = section.reverse ? 
+                    section.roadCurvePath.distanceBetweenRoadPercents(segment.roadFinish, segment.roadStart, epsilon) / 100 :
+                    section.roadCurvePath.distanceBetweenRoadPercents(segment.roadStart, segment.roadFinish, epsilon) / 100;
+                const segmentDistFromSectionStart = section.reverse ?
+                    section.roadCurvePath.distanceBetweenRoadPercents(segment.roadStart, section.end, epsilon) / 100 :
+                    section.roadCurvePath.distanceBetweenRoadPercents(section.start, segment.roadStart, epsilon) / 100;
+                route.segments.push({
+                    name: segment.name,
+                    id: segment.id,
+                    offset: Number((section.blockOffsetDistance + segmentDistFromSectionStart).toFixed(2)),
+                    distance: Number(segmentDistance.toFixed(2)),
+                    leadinOnly: section.leadin === true,
+                    weldOnly: section.weld === true
+                    
+                })
+            }        
+        }
+        const sectionArches = courseSegments.filter(x =>
+            x.roadId === section.roadId &&
+            x.reverse === section.reverse &&
+            x.roadFinish <= section.end + epsilon &&
+            x.roadFinish >= section.start - epsilon
+        )
+        if (sectionArches.length > 0) {
+            for (const arch of sectionArches) {
+            
+                const archDistFromSectionStart = section.reverse ?
+                    section.roadCurvePath.distanceBetweenRoadPercents(arch.roadFinish, section.end, epsilon) / 100 :
+                    section.roadCurvePath.distanceBetweenRoadPercents(section.start, arch.roadFinish, epsilon) / 100;
+                route.arches.push({
+                    name: arch.name,
+                    segmentId: arch.id,
+                    offset: Number((section.blockOffsetDistance + archDistFromSectionStart).toFixed(2)),
+                    givesPowerUp: arch.givesPowerUp,
+                    leadinOnly: section.leadin === true,
+                    weldOnly: section.weld === true
+                })
+            }
+            
+        }
+        //debugger
+    }
+    //debugger
     Object.assign(route, common.supplimentPath(worldMeta, route.curvePath));
     return route;
 }
@@ -7799,7 +7887,21 @@ export function getPointsAtDistanceIntervals(road, intervalMeters) {
 }
 
 export async function validateSegments(id, {prelude}) {
-    const sauceRoute = await common.getRoute(id, {prelude});
+    const selfData = await common.rpc.getAthleteData('self');
+    let customRoute;
+    let sauceRoute;
+    if (selfData?.zenCustomRoute) {
+        const courseId = selfData.zenCustomRoute.courseId;
+        const courseRoads = await generateRoadData(courseId);
+        const worldList = await common.getWorldList();
+        const worldMeta = worldList.find(x => x.courseId == courseId); 
+        customRoute = await buildRouteData(selfData.zenCustomRoute, courseId, courseRoads, worldMeta);
+        sauceRoute = customRoute;        
+    } else {
+        sauceRoute = await common.getRoute(id, {prelude});
+    }
+    //debugger
+    
     if (!sauceRoute) {
         return null;
     };
