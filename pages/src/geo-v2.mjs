@@ -77,7 +77,7 @@ const defaults = {
     colorScheme: "sauce",
     gradientOpacity: 0.7,
     segmentShadingColor: "#00ff00",
-    shadingThickness: 1.5,
+    shadingThickness: 2.5,
     segmentShading: "both",
     showPowerupArches: true,
     segmentNamePosition: "start",
