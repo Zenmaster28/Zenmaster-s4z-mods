@@ -28,6 +28,7 @@ const defaults = {
     maxLineColor: "#ffffff",
     maxLineType: 'dashed',
     showCurrentAltitude: false,
+    showRouteMaxElevation: false,
     autoCenter: true,
     // v1.1+
     disableChat: false,

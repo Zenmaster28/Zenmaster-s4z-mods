@@ -2952,7 +2952,7 @@ export class SauceElevationProfile {
     setMaxLine(distances, elevations, markLineData) {
         const distance = distances[elevations.indexOf(this._yMax)];
         const relOffset = distance / distances.at(-1);
-        this.visibleMax = this._yMax;
+        this.visibleMax = this._yMax;        
         markLineData.push([{
             id: 'maxLine',
             xAxis: distance,
@@ -2966,10 +2966,26 @@ export class SauceElevationProfile {
                 show: this.showElevationMaxLine,
                 opacity: 0.80,
                 offset: [(relOffset> 0.5 ? -1 : 1) * this.em(0.05), this.em(-0.08)],
-                //fontSize: '0.45em',
                 fontSize: this.em(this.fontScale * 0.4),
-                //formatter: x => `${this.showCurrentAltitude ? H.elevation(this.currentAltitude) + " / " : ""} ${H.elevation(this._yMax, {suffix: true})}`,
-                formatter: x => `${this.showCurrentAltitude ? H.elevation(this.currentAltitude) + " / " : ""} ${H.elevation(this.visibleMax, {suffix: true})}`,
+                formatter: () => {
+                    const parts = [];
+                    if (this.showCurrentAltitude) {
+                        parts.push(`${H.elevation(this.currentAltitude)}`);
+                    }
+                    if (this.zoomedIn) {
+                        const includeSuffix = !this.showRouteMaxElevation;
+                        const val = H.elevation(this.visibleMax, { suffix: includeSuffix });                        
+                        parts.push(`${val}`);
+                        if (this.showRouteMaxElevation) {
+                            const val = H.elevation(this._yMax, { suffix: true });
+                            parts.push(`${val}`);
+                        }
+                    } else {
+                        const val = H.elevation(this._yMax, { suffix: true });
+                        parts.push(`${val}`);
+                    }
+                    return parts.join(' / ');
+                },
                 position: 'insideEndTop',
                 color: this.maxLineColor
             },
