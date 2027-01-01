@@ -435,10 +435,11 @@ export async function main() {
             'customTheme',
             'showPinPowerups',
             'pinPuSize',
-            'estimateTimeToNext'
+            'estimateTimeToNext',
+            'yAxisMin'
         ]
         const propsSetRoute = [                
-            'yAxisMin'
+            'yAxisMinXXX'
         ]
         if (['solidBackground', 'backgroundColor', 'backgroundAlpha'].includes(key)) {
             Common.setBackground(settings);
@@ -456,6 +457,10 @@ export async function main() {
         } else if (['showXaxis', 'xAxisIncrements'].includes(key)) {
             elProfile[key] = value;
             elProfile.setXAxis();
+        } else if (key === 'yAxisMin') {
+            elProfile[key] = value;
+            elProfile.setYAxisMinimum();
+            elProfile.setYAxis();
         } else if (key === 'gradientOpacity') {
             elProfile[key] = value;
             elProfile.setOpacity(value);

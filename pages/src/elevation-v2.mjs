@@ -2693,7 +2693,20 @@ export class SauceElevationProfile {
         }
         this.setYAxis();
     }
-
+    setYAxisMinimum() {
+        //this._yMax = Math.max(...this._elevations);
+        //this._yMin = Math.min(...this._elevations);
+        const yAxisOffset = this.yAxisMin;
+        const minEl = Math.max(this._yMin + yAxisOffset, this._yMax);
+        this.chart.setOption({
+            yAxis: {
+                id: "elevationY",
+                min: this._yAxisMin,
+                max: minEl,
+            },
+        })
+        
+    }
     setYAxis() {
         let currentZoom = this.chart.getOption().dataZoom;
         const visibleRange = this._elevations.slice(Common.binarySearchClosest(this._distances, currentZoom[0].startValue), Common.binarySearchClosest(this._distances, currentZoom[0].endValue));
