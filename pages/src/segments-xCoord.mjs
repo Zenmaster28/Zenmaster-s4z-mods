@@ -6090,7 +6090,8 @@ export async function buildRouteData(route, courseId, courseRoads, worldMeta) {
             //roadCurvePath: x.reverse ? seg.toReversed() : seg,
             roadId: x.roadId,
             start: x.start,
-            weld: false
+            weld: false,
+            idx: i
         })   
         totalDistance += segDist;
         route.curvePath.extend(x.reverse ? seg.toReversed() : seg);
