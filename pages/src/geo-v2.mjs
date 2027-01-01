@@ -111,6 +111,7 @@ let courseId;
 let routeId;
 let watchingId;
 let laps;
+let fieldRenderer;
 
 function getSetting(key, def) {
     const v = settings[key];
@@ -258,16 +259,15 @@ async function processGroups(groups) {
     }
 }
 
-export async function main() {
-    Common.initInteractionListeners();
-    Common.setBackground(settings);
-    changeFontScale();
+function setupDataFields() {
     const fieldsEl = document.querySelector('#content .fields');
+    fieldsEl.innerHTML = "";
     const fieldRenderer = new Fields.Renderer(fieldsEl, {fps: 1});
     const mapping = [];
     const defaults = {
         f1: 'grade',
-        f2: 'altitude',
+        f2: 'ev-fin',
+        f3: 'rt-name'
     };
     const numFields = Common.settingsStore.get('fields');
     for (let i = 0; i < (isNaN(numFields) ? 1 : numFields); i++) {
@@ -288,6 +288,15 @@ export async function main() {
                 'powerup'].includes(type);
         })
     });
+    return fieldRenderer;
+}
+
+export async function main() {
+    Common.initInteractionListeners();
+    Common.setBackground(settings);
+    changeFontScale();
+    
+    fieldRenderer = setupDataFields();
     
     worldList = await Common.getWorldList();       
     
@@ -303,8 +312,8 @@ export async function main() {
         let settingsSaveTimeout;
         
         await initialize();
-        fieldRenderer.setData({});
-        fieldRenderer.render();
+        //fieldRenderer.setData({});
+        //fieldRenderer.render();
         Common.subscribe('watching-athlete-change', async athleteId => {
             if (!inGame) {
                 await initialize();
@@ -434,7 +443,8 @@ export async function main() {
                 elProfile.chart.resize();
             }
         } else if (['fields'].includes(key)) {
-            window.location.reload();
+            //window.location.reload();
+            fieldRenderer = setupDataFields();
         } else if (key === 'showGroups') {
             elProfile[key] = value;
             if (value) {
