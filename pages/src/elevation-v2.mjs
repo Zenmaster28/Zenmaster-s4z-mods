@@ -1879,7 +1879,46 @@ export class SauceElevationProfile {
     
     findMarkPosition(state) {
         if (state.athleteId === this.watchingId && this.zenCustomRoute) {
-            const profileDistance = state.eventDistance;
+            const rp = (state.roadTime - 5000) / 1e6;
+            const varianceOptions = [5, 25, 50, 75, 100, 125, 150, 175, 200, 250, 300, 400, 500, 600, 700, 800, 900, 1000];
+            let currentSection;
+            const targetDistance = this.zenSpawnDistance ? this.zenSpawnDistance + state.eventDistance : state.eventDistance;
+            for (let variance of varianceOptions) { 
+                const findSection = this.route.sections.find(x => 
+                    x.roadId === state.roadId &&
+                    x.reverse === state.reverse &&
+                    x.blockOffsetDistance - variance <= targetDistance &&
+                    x.distance + x.blockOffsetDistance + variance >= targetDistance &&
+                    x.start <= rp &&
+                    x.end >= rp
+                );                
+                if (findSection) {
+                    currentSection = findSection;                    
+                    if (!this.zenCustomVariance) {
+                        this.zenCustomVariance = variance;
+                        console.log("Variance set to", variance)
+                    } else if (variance > this.zenCustomVariance) {
+                        this.zenCustomVariance = variance;
+                        console.log("New maximum variance", variance)
+                    }
+                    break;
+                }
+            }
+            if (!currentSection) {
+                console.warn("No section found for state", state)
+                return;
+            }            
+            const distFromSectionStart = currentSection.reverse ? 
+                currentSection.roadCurvePath.distanceBetweenRoadPercents(rp, currentSection.end, 4e-2) / 100  : 
+                currentSection.roadCurvePath.distanceBetweenRoadPercents(currentSection.start, rp, 4e-2) / 100;
+            if (!this.zenSpawnDistance && currentSection.idx === 0) {
+                this.zenSpawnDistance = distFromSectionStart;
+                console.log("Setting zenSpawnDistance to", this.zenSpawnDistance)
+            }
+            //debugger
+            const profileDistance = currentSection.blockOffsetDistance + distFromSectionStart;
+
+            //const profileDistance = state.eventDistance;
             const nearIdx = Common.binarySearchClosest(this._distances, profileDistance);
             if (nearIdx === -1 || nearIdx == null) {
                 return;
