@@ -85,7 +85,7 @@ export const themeColorRanges = [
             ]
         }
     ]
-
+const worldList = await Common.getWorldList();
 export class SauceElevationProfile {
 
     leadinColor = '#37f';
@@ -532,6 +532,9 @@ export class SauceElevationProfile {
         const segmentMap = new Map((await Common.getSegments(Array.from(segmentIds))).map(x => [x.id, x]));
         */
         // Not all arches match segments but they can provide powerups.
+        
+        const worldMeta = worldList.find(x => x.courseId === this.route.courseId); 
+        //const courseRoads = await Common.getRoads(this.route.courseId);
         const segmentCacheIds = Array.from(new Set(this.route.segments
             .map(x => x.id).concat(this.route.arches.map(x => x.segmentId))));
         //debugger
@@ -548,15 +551,24 @@ export class SauceElevationProfile {
         const lapSectIdx = this.route.sections.findIndex(x => !x.leadin && !x.weld);
         this.lapStartIndex = this.curvePath.nodes.findIndex(x => x.index === lapSectIdx);
         const preludeDist = distances[this.lapStartIndex];
-        //debugger
+        //debugger        
         const allSegments = this.route.segments.map(x => {
             const start = Common.binarySearchClosest(distances, x.offset + preludeDist);
             const startDistance = x.offset + preludeDist;
             const end = Common.binarySearchClosest(distances, x.offset + preludeDist + x.distance);
             const endDistance = x.offset + preludeDist + x.distance;
+            const thisSegment = segmentCache.get(x.id);
+            //const segmentRoad = courseRoads.find(road => road.id === thisSegment.roadId);
+            const segmentRoad = this.roads.find(road => road.id === thisSegment.roadId);
+            const startPoint = segmentRoad.curvePath.pointAtRoadPercent(thisSegment.roadStart);
+            const endPoint = segmentRoad.curvePath.pointAtRoadPercent(thisSegment.roadFinish);
+            const startElevation = Common.zToAltitude(worldMeta, startPoint[2]);
+            const endElevation = Common.zToAltitude(worldMeta, endPoint[2]);
+            //debugger
             //return {...x, start, end, segment: segmentMap.get(x.id)};
+            const zenGrade = (endElevation - startElevation) / (endDistance - startDistance);
             const grade = (elevations[end] - elevations[start]) / (distances[end] - distances[start]);
-            return {...x, start, startDistance, end, endDistance, grade, segment: segmentCache.get(x.id)};
+            return {...x, start, startDistance, startElevation, end, endDistance, endElevation, grade, zenGrade, segment: segmentCache.get(x.id)};
         });        
         const allArches = this.route.arches.map(x => ({
             ...x,
@@ -680,6 +692,7 @@ export class SauceElevationProfile {
         this.setFontScale();
         this.updateMarklines();
         this.setYAxis();
+        this.updateSegmentShading();
         //this.zenSegmentData = await this.setSegmentData(prelude, {lapOffsets, segments, sectors, arches, laps});
         this.setSegmentDataFromChart();
         this.lapOffsets = lapOffsets;
@@ -801,8 +814,9 @@ export class SauceElevationProfile {
                     lineStyle: {width: 0},
                     emphasis: {
                         areaStyle: {
+                            opacity: this.colorScheme != "sauce" ? (this.gradientOpacity + 0.2) : 0.5,
                             //opacity: sector.opacity != null ? sector.opacity + 0.1 : 0.5,
-                            opacity: this.colorScheme != "sauce" && this.segmentShading === "full" ? this.gradientOpacity + 0.2 : 0.5,
+                            //opacity: this.colorScheme != "sauce" && this.segmentShading === "full" ? this.gradientOpacity + 0.2 : 0.5,
                         },
                     },
                     areaStyle: {
@@ -843,7 +857,8 @@ export class SauceElevationProfile {
                     smooth: true,
                     emphasis: {
                         areaStyle: {
-                            opacity: this.colorScheme != "sauce" && this.segmentShading === "full" ? this.gradientOpacity + 0.2 : 0.5,
+                            opacity: this.colorScheme != "sauce" ? (this.gradientOpacity + 0.2) : 0.5,
+                            //opacity: this.colorScheme != "sauce" && this.segmentShading === "full" ? this.gradientOpacity + 0.2 : 0.5,
                         },
                     },
                     lineStyle: loop ? {
@@ -860,153 +875,158 @@ export class SauceElevationProfile {
                         origin: 'start',
                     } : {
                         color: this.segmentShadingColor,
-                        opacity: this.colorScheme != "sauce" && this.segmentShading === "full"? (this.gradientOpacity + 0.1) : 0.4,
+                        opacity: this.colorScheme != "sauce" ? (this.gradientOpacity + 0.1) : 0.4,
+                        //opacity: this.colorScheme != "sauce" && this.segmentShading === "full"? (this.gradientOpacity + 0.1) : 0.4,
                         origin: 'start',
                     },
                     data: loop || ((this.colorScheme != "sauce" || this.segmentShading === "none") && this.segmentShading != "full") ?
-                        //distances.slice(x.start, x.end + 1).map((xx, i) => [xx, Math.min(segmentShadingHeight, elevations.at(i + x.start)), x]) :                        
-                        [[x.startDistance, segmentShadingHeight, x], [x.endDistance, segmentShadingHeight, x]] :
+                        //[[x.startDistance, segmentShadingHeight, x], [x.endDistance, segmentShadingHeight, x]] :
+                        //distances.slice(x.start, x.end + 1).map((xx, i) => [xx, elevations.at(i + x.start), x]) :
+                        distances.slice(x.start, x.end + 1).map((xx, i) => [xx, segmentShadingHeight, x]) :
                         distances.slice(x.start, x.end + 1).map((xx, i) => [xx, elevations.at(i + x.start), x]),
-                    /*
-                    data: loop || ((this.colorScheme != "sauce" || this.segmentShading === "none") && this.segmentShading != "full") ?
-                        distances.slice(x.start, x.end + 1).map((xx, i) => [xx, Math.min(segmentShadingHeight, elevations.at(i + x.start)), x]) :                        
-                        distances.slice(x.start, x.end + 1).map((xx, i) => [xx, elevations.at(i + x.start), x]),
-                        */
                 });
-                
+                //debugger
+                // nudge the start and end distances and elevations to more precise locations.  Probably should have a better way than this to do it
+                //if (this.segmentShading === "full" || this.colorScheme === "sauce") {
+                    seriesExtra.at(-1).data[0][0] = x.startDistance
+                    seriesExtra.at(-1).data[0][1] = x.startElevation
+                    seriesExtra.at(-1).data.at(-1)[0] = x.endDistance
+                    seriesExtra.at(-1).data.at(-1)[1] = x.endElevation
+                //}
+                //debugger
                 //if (this.showSegmentStart) {                    
                     //const xAxis = distances[x.start];
-                    const xAxis = x.startDistance;
-                    const yAxisMinLine = Math.max((vRange * (this.lineLength / 100)), elevations[x.start] + (vRange * ((this.lineLength / 100) * 0.5)));
-                    const labelWidth = Math.abs(this._yAxisMin) + Math.min(this._yAxisMax, yAxisMinLine);
-                    //const segmentStart = distances[x.start];
-                    const segmentStart = x.startDistance;
-                    //const segmentEnd = distances[x.end];
-                    const segmentEnd = x.endDistance;
-                    const hDist = H.distance(x.distance, {suffix: true, html: true});
-                    let segmentOutput = "";
-                    segmentOutput += H.distance(segmentStart, {suffix: true, html: true});
-                    segmentOutput += " &#x21E2; ";
-                    segmentOutput += H.distance(segmentEnd, {suffix: true, html: true});
-                    const puImgs = this.setPuImgs(x)
-                    //debugger
-                    markLineData.push([{
-                            xAxis,
-                            yAxis: this._yAxisMin + 1,
-                            symbol: 'none',
-                            name: x.segment.name,
-                            segment: x,
-                            id: "segmentStart",
+                const xAxis = x.startDistance;
+                const yAxisMinLine = Math.max((vRange * (this.lineLength / 100)), elevations[x.start] + (vRange * ((this.lineLength / 100) * 0.5)));
+                const labelWidth = Math.abs(this._yAxisMin) + Math.min(this._yAxisMax, yAxisMinLine);
+                //const segmentStart = distances[x.start];
+                const segmentStart = x.startDistance;
+                //const segmentEnd = distances[x.end];
+                const segmentEnd = x.endDistance;
+                const hDist = H.distance(x.distance, {suffix: true, html: true});
+                let segmentOutput = "";
+                segmentOutput += H.distance(segmentStart, {suffix: true, html: true});
+                segmentOutput += " &#x21E2; ";
+                segmentOutput += H.distance(segmentEnd, {suffix: true, html: true});
+                const puImgs = this.setPuImgs(x)
+                //debugger
+                markLineData.push([{
+                        xAxis,
+                        yAxis: this._yAxisMin + 1,
+                        symbol: 'none',
+                        name: x.segment.name,
+                        segment: x,
+                        id: "segmentStart",
+                        label: {
+                            show: this.showSegmentStart && this.segmentNamePosition === "start" ? true : false,
+                            formatter: x.segment.name,
+                            rotate: this.segmentTextDirection === "bottom" ? 90 : -90,
+                            fontSize: this.segmentFontSize,
+                            position: this.segmentTextDirection === "bottom" ? 'insideEndTop' : 'insideEndBottom',
+                            align: this.segmentTextDirection === "bottom" ? 'right': 'left',
+                            overflow: this.longSegmentNames,
+                            width: labelWidth,
+                            lineHeight: this.fontScale * 12,
+                            fontFamily: 'Arial',
+                            color: this.textColor
+                        },
+                        lineStyle: {
+                            width: this.showSegmentStart ? this.lineSize : 0,
+                            type: this.lineType,
+                            color: this.lineColor
+                        },
+                        emphasis: {
+                            lineStyle: {
+                                    color: '#fff',
+                                    width: this.showSegmentStart ? this.lineSize + 1 : 0
+                                },
                             label: {
                                 show: this.showSegmentStart && this.segmentNamePosition === "start" ? true : false,
-                                formatter: x.segment.name,
-                                rotate: this.segmentTextDirection === "bottom" ? 90 : -90,
-                                fontSize: this.segmentFontSize,
-                                position: this.segmentTextDirection === "bottom" ? 'insideEndTop' : 'insideEndBottom',
-                                align: this.segmentTextDirection === "bottom" ? 'right': 'left',
-                                overflow: this.longSegmentNames,
-                                width: labelWidth,
-                                lineHeight: this.fontScale * 12,
-                                fontFamily: 'Arial',
-                                color: this.textColor
-                            },
-                            lineStyle: {
-                                width: this.showSegmentStart ? this.lineSize : 0,
-                                type: this.lineType,
-                                color: this.lineColor
-                            },
-                            emphasis: {
-                                lineStyle: {
-                                        color: '#fff',
-                                        width: this.showSegmentStart ? this.lineSize + 1 : 0
-                                    },
-                                label: {
-                                    show: this.showSegmentStart && this.segmentNamePosition === "start" ? true : false,
-                                }
-                            },
-                            tooltip: {
-                                trigger: 'item',
-                                appendTo: document.body,
-                                formatter: entry => this._tooltipFormat(`${entry.name}: ${hDist}<br>${segmentOutput}${puImgs}`),
-                            },
-                        }, {
-                            id: "segmentStartSymbol",
-                            xAxis,
-                            yAxis: Math.min(this._yAxisMax, yAxisMinLine),
-                            name: 'segmentLine',
-                            symbol: 'none',
-                            symbolRotate: -90,
-                            symbolOffset: [0, '-25%'],
-                            symbolSize: [this.em(0.2), this.em(0.26)],
-                        }
-                    ]);
+                            }
+                        },
+                        tooltip: {
+                            trigger: 'item',
+                            appendTo: document.body,
+                            formatter: entry => this._tooltipFormat(`${entry.name}: ${hDist}<br>${segmentOutput}${puImgs}`),
+                        },
+                    }, {
+                        id: "segmentStartSymbol",
+                        xAxis,
+                        yAxis: Math.min(this._yAxisMax, yAxisMinLine),
+                        name: 'segmentLine',
+                        symbol: 'none',
+                        symbolRotate: -90,
+                        symbolOffset: [0, '-25%'],
+                        symbolSize: [this.em(0.2), this.em(0.26)],
+                    }
+                ]);
                 //}
                 //if (this.showSegmentFinish) {
                     //const xAxisFinish = distances[x.end];
-                    const xAxisFinish = x.endDistance;
-                    const yAxisMinLineFinish = Math.max((vRange * (this.lineLength / 100)), elevations[x.end] + (vRange * ((this.lineLength / 100) * 0.5)))
-                    const labelWidthFinish = Math.abs(this._yAxisMin) + Math.min(this._yAxisMax, yAxisMinLineFinish)
-                    //debugger
-                    //const segmentStart = distances[x.start];
-                    //const segmentEnd = distances[x.end];
-                    //const hDist = H.distance(x.distance, {suffix: true, html: true});
-                    segmentOutput = "";
-                    segmentOutput += H.distance(segmentStart, {suffix: true, html: true});
-                    segmentOutput += " &#x21E2; ";
-                    segmentOutput += H.distance(segmentEnd, {suffix: true, html: true});
-                    //debugger
-                    markLineData.push([{
-                            xAxis: xAxisFinish,
-                            yAxis: this._yAxisMin + 1,
-                            symbol: 'none',
-                            name: x.segment.name,
-                            segment: x,
-                            id: "segmentFinish",
+                const xAxisFinish = x.endDistance;
+                const yAxisMinLineFinish = Math.max((vRange * (this.lineLength / 100)), elevations[x.end] + (vRange * ((this.lineLength / 100) * 0.5)))
+                const labelWidthFinish = Math.abs(this._yAxisMin) + Math.min(this._yAxisMax, yAxisMinLineFinish)
+                //debugger
+                //const segmentStart = distances[x.start];
+                //const segmentEnd = distances[x.end];
+                //const hDist = H.distance(x.distance, {suffix: true, html: true});
+                segmentOutput = "";
+                segmentOutput += H.distance(segmentStart, {suffix: true, html: true});
+                segmentOutput += " &#x21E2; ";
+                segmentOutput += H.distance(segmentEnd, {suffix: true, html: true});
+                //debugger
+                markLineData.push([{
+                        xAxis: xAxisFinish,
+                        yAxis: this._yAxisMin + 1,
+                        symbol: 'none',
+                        name: x.segment.name,
+                        segment: x,
+                        id: "segmentFinish",
+                        label: {
+                            show: this.showSegmentFinish && this.segmentNamePosition === "finish" ? true : false,
+                            formatter: x.segment.name,
+                            rotate: this.segmentTextDirection === "bottom" ? 90 : -90,
+                            fontSize: this.segmentFontSize,
+                            position: this.segmentTextDirection === "bottom" ? 'insideEndBottom' : 'insideEndTop',
+                            overflow: this.longSegmentNames,
+                            width: labelWidthFinish,
+                            lineHeight: this.fontScale * 12,
+                            fontFamily: 'Arial',
+                            color: this.textColor,
+                            align: this.segmentTextDirection === "bottom" ? 'right' : 'left',
+                            padding: 5,
+                            
+                        },
+                        lineStyle: {
+                            width: this.showSegmentFinish ? this.lineSize : 0,
+                            type: this.lineTypeFinish,
+                            color: this.lineColor
+                        },
+                        emphasis: {
+                            lineStyle: {
+                                    color: '#fff',
+                                    width: this.showSegmentFinish ? this.lineSize + 1 : 0
+                                    //width: this.em(0.10),
+                                },
                             label: {
                                 show: this.showSegmentFinish && this.segmentNamePosition === "finish" ? true : false,
-                                formatter: x.segment.name,
-                                rotate: this.segmentTextDirection === "bottom" ? 90 : -90,
-                                fontSize: this.segmentFontSize,
-                                position: this.segmentTextDirection === "bottom" ? 'insideEndBottom' : 'insideEndTop',
-                                overflow: this.longSegmentNames,
-                                width: labelWidthFinish,
-                                lineHeight: this.fontScale * 12,
-                                fontFamily: 'Arial',
-                                color: this.textColor,
-                                align: this.segmentTextDirection === "bottom" ? 'right' : 'left',
-                                padding: 5,
-                                
-                            },
-                            lineStyle: {
-                                width: this.showSegmentFinish ? this.lineSize : 0,
-                                type: this.lineTypeFinish,
-                                color: this.lineColor
-                            },
-                            emphasis: {
-                                lineStyle: {
-                                        color: '#fff',
-                                        width: this.showSegmentFinish ? this.lineSize + 1 : 0
-                                        //width: this.em(0.10),
-                                    },
-                                label: {
-                                    show: this.showSegmentFinish && this.segmentNamePosition === "finish" ? true : false,
-                                }
-                            },
-                            tooltip: {
-                                trigger: 'item',
-                                appendTo: document.body,
-                                formatter: entry => this._tooltipFormat(`${entry.name}: ${hDist}<br>${segmentOutput}${puImgs}`),
-                            },
-                        }, {
-                            id: "segmentFinishSymbol",
-                            xAxis: xAxisFinish,
-                            yAxis: Math.min(this._yAxisMax, yAxisMinLineFinish),
-                            name: 'segmentLine',
-                            symbol: this.showSegmentFinish ? this.finishSymbol : 'none',
-                            symbolOffset: [0, '-70%'],
-                            symbolSize: [12, 15],
-                        }
-                    ]);
+                            }
+                        },
+                        tooltip: {
+                            trigger: 'item',
+                            appendTo: document.body,
+                            formatter: entry => this._tooltipFormat(`${entry.name}: ${hDist}<br>${segmentOutput}${puImgs}`),
+                        },
+                    }, {
+                        id: "segmentFinishSymbol",
+                        xAxis: xAxisFinish,
+                        yAxis: Math.min(this._yAxisMax, yAxisMinLineFinish),
+                        name: 'segmentLine',
+                        symbol: this.showSegmentFinish ? this.finishSymbol : 'none',
+                        symbolOffset: [0, '-70%'],
+                        symbolSize: [12, 15],
+                    }
+                ]);
                 //}
                 this.segmentFinishes.push(xAxisFinish);
                 //this.segmentFinishes.push(distances[x.end]);
@@ -2325,23 +2345,27 @@ export class SauceElevationProfile {
     };
 
     updateSegmentShading() {
-        
         //const segmentShadingHeight = this.vRange * 0.02 + this._yAxisMin;
-        
+        let currentZoom = this.chart.getOption().dataZoom;
+        const yZoomMin = currentZoom[1].startValue;
+        const vRange = currentZoom[1].endValue - currentZoom[1].startValue;
         const segmentShading = this.chart.getOption().series
             .filter(s => s.type === 'line' && s.id?.startsWith('segment-'))
             .map(s => ({
                 id: s.id,
                 areaStyle: {
                     color: this.segmentShadingColor,
-                    opacity: this.gradientOpacity * 1.5
+                    opacity: this.colorScheme != "sauce" ? (this.gradientOpacity + 0.1) : 0.4,
+                    //opacity: this.colorScheme != "sauce" && this.segmentShading === "full"? (this.gradientOpacity + 0.1) : 0.4,
+                    //opacity: this.gradientOpacity * 1.5
                 },
                 data: s.data.map(point => {
                     let segmentShadingHeight;
                     if (this.segmentShading === "full" || this.colorScheme === "sauce") {
                         segmentShadingHeight = this._elevations[Common.binarySearchClosest(this._distances, point[0])];
                     } else if (this.segmentShading === "both" || this.segmentShading === "bottom") {
-                        segmentShadingHeight = (this.vRange * 0.01 * this.shadingThickness) + this._yAxisMin;
+                        //segmentShadingHeight = (this.vRange * 0.01 * this.shadingThickness) + this._yAxisMin;
+                        segmentShadingHeight = Math.min((vRange * 0.01 * this.shadingThickness) + yZoomMin, this._elevations[Common.binarySearchClosest(this._distances, point[0])]);
                     } else {
                         segmentShadingHeight = -100;
                     }
@@ -2355,7 +2379,6 @@ export class SauceElevationProfile {
                     width: this.colorScheme === "sauce" || this.segmentShading === "top" || this.segmentShading === "both" ? this.shadingThickness : 0
                 },
             })
-
         this.chart.setOption({ series: segmentShading });        
     };
 
@@ -2668,7 +2691,7 @@ export class SauceElevationProfile {
         if (this.showXaxis) {
             this.setXAxis();
         }
-        this.setYAxis(this._yAxisMin, this._yAxisMax)
+        this.setYAxis();
     }
 
     setYAxis() {
@@ -2701,6 +2724,7 @@ export class SauceElevationProfile {
             line[1].yAxis = Math.min(yAxisMinLine, yZoomMax);
             //line[1].yAxis = Math.min(newYMin + lineHeight + adjustment, maxEl);
         }
+        
         if (this.showElevationMaxLine) {
             const maxLine = allMarkLines.find(x => Array.isArray(x) && x.some(y => y.id === "maxLine"));
             const maxElIdx = visibleRange.indexOf(maxVisibleEl);
@@ -2750,6 +2774,7 @@ export class SauceElevationProfile {
                 }
             }
         })
+        this.updateSegmentShading();
         //debugger
         
         
@@ -3054,11 +3079,13 @@ export class SauceElevationProfile {
             series: this.chart.getOption().series.map((s, i) => ({
                 ...(s.type === 'line' ? {
                     areaStyle: {
-                        opacity: opacity + 0.1
+                        opacity: this.colorScheme != "sauce" ? (this.gradientOpacity + 0.1) : 0.4,
+                        //opacity: opacity + 0.1
                     },
                     emphasis: {
                         areaStyle: {
-                            opacity: opacity + 0.2
+                            opacity: this.colorScheme != "sauce" ? (this.gradientOpacity + 0.2) : 0.5,
+                            //opacity: opacity + 0.2
                         }
                     }} : {}),
                 id: s.id
