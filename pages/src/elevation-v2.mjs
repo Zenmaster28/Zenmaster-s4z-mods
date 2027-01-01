@@ -679,6 +679,7 @@ export class SauceElevationProfile {
         this.setXAxis();        
         this.setFontScale();
         this.updateMarklines();
+        this.setYAxis();
         //this.zenSegmentData = await this.setSegmentData(prelude, {lapOffsets, segments, sectors, arches, laps});
         this.setSegmentDataFromChart();
         this.lapOffsets = lapOffsets;
@@ -694,7 +695,7 @@ export class SauceElevationProfile {
             });
         }
         console.log("this.route", this.route)
-        const chartMarkLines = this.chart.getOption().series[0].markLine.data.filter(x => x.some(y => y.id != "maxLine"));
+        const chartMarkLines = this.chart.getOption().series[0].markLine.data.filter(x => Array.isArray(x) && x.some(y => y.id != "maxLine"));
         chartMarkLines.sort((a,b) => a[0].xAxis - b[0].xAxis);
         for (let i = 0;i < chartMarkLines.length; i++) {
             //console.log(`Chart Line ${i} ${chartMarkLines[i][0].xAxis}, zenLine ${this.zenSegmentData[i].markLine}`)
@@ -2008,7 +2009,7 @@ export class SauceElevationProfile {
         return chartData;
     }
     setSegmentDataFromChart() {
-        const chartMarkLines = this.chart.getOption().series[0].markLine.data.filter(x => x.some(y => y.id != "maxLine"));
+        const chartMarkLines = this.chart.getOption().series[0].markLine.data.filter(x => Array.isArray(x) && x.some(y => y.id != "maxLine"));
         chartMarkLines.sort((a,b) => a[0].xAxis - b[0].xAxis);
         const allSegmentData = [];
         for (const line of chartMarkLines) {
@@ -2187,7 +2188,8 @@ export class SauceElevationProfile {
         if (this.showNextSegmentFinish && nextSegment.type === "start") {
             const nextSegmentFinish = this.zenSegmentData[nextSegmentIdx + 1];
             const distToFinish = nextSegmentFinish.markLine - xCoord;
-            const distToFinishOut = `${H.distance(distToFinish, {suffix: true, html: true, precision: 2})}`;
+            const precision = distToFinish < 1000 ? 0 : distToFinish < 10000 ? 2 : 1
+            const distToFinishOut = `${H.distance(distToFinish, {suffix: true, html: true, precision: precision})}`;
             nextSegmentOutput += ` / ${distToFinishOut}`
         }
         if (this.showNextPowerup && this.eventPowerups?.length > 0) {
@@ -2328,10 +2330,10 @@ export class SauceElevationProfile {
         if (!allMarkLines.markLine) {
             return;
         }
-        const maxLine = allMarkLines.markLine.data.filter(x => x.some(y => y.id && y.id === "maxLine"));
-        const segmentLines = allMarkLines.markLine.data.filter(x => x.some(y => y.id?.startsWith("segment")));
-        const archLines = allMarkLines.markLine.data.filter(x => x.some(y => y.id?.startsWith("arch")));
-        const lapMarkers = allMarkLines.markLine.data.filter(x => x.some(y => y.id?.startsWith("lap")));
+        const maxLine = allMarkLines.markLine.data.filter(x => Array.isArray(x) && x.some(y => y.id && y.id === "maxLine"));
+        const segmentLines = allMarkLines.markLine.data.filter(x => Array.isArray(x) && x.some(y => y.id?.startsWith("segment")));
+        const archLines = allMarkLines.markLine.data.filter(x => Array.isArray(x) && x.some(y => y.id?.startsWith("arch")));
+        const lapMarkers = allMarkLines.markLine.data.filter(x => Array.isArray(x) && x.some(y => y.id?.startsWith("lap")));
         if (maxLine) {
             const maxLineStart = maxLine[0][0];            
             maxLineStart.label.show = this.showElevationMaxLine ? true : false;
@@ -2547,6 +2549,7 @@ export class SauceElevationProfile {
             currentAheadLine.lineStyle.width = this.lineSize;
             currentAheadLine.label.color = this.aheadLineColor;
             currentAheadLine.label.formatter = `+${this.distanceAhead}m`;
+            //currentAheadLine.label.formatter = `${H.distance(this.distanceAhead, {precision: this.distanceAhead < 1000 ? 0 : 1, suffix: true})}`;
             currentAheadLine.label.fontSize = this.em(this.fontScale * 0.3);
         } else {           
             let newAheadLine = {                                        
@@ -2561,6 +2564,7 @@ export class SauceElevationProfile {
                     show: true,
                     position: 'end',
                     formatter: `+${this.distanceAhead}m`,
+                    //formatter: `${H.distance(this.distanceAhead, {precision: this.distanceAhead < 1000 ? 0 : 1, suffix: true})}`,
                     rotate: 0,
                     color: this.aheadLineColor,
                     fontSize: this.em(this.fontScale * 0.3)
@@ -2641,7 +2645,7 @@ export class SauceElevationProfile {
         currentZoom = this.chart.getOption().dataZoom;
         const allMarkLines = this.chart.getOption().series[0].markLine.data;
         //const visibleMarkLines = allMarkLines.filter(x => x.id !="maxLine" && x.some(y => y.xAxis > currentZoom[0].startValue && y.xAxis < currentZoom[0].endValue))
-        const visibleMarkLines = allMarkLines.filter(x => x.some(y => y.id != "maxLine" && y.xAxis > currentZoom[0].startValue && y.xAxis < currentZoom[0].endValue))
+        const visibleMarkLines = allMarkLines.filter(x => Array.isArray(x) && x.some(y => y.id != "maxLine" && y.xAxis > currentZoom[0].startValue && y.xAxis < currentZoom[0].endValue))
         const yZoomMin = currentZoom[1].startValue;
         const yZoomMax = currentZoom[1].endValue;
         for (const line of visibleMarkLines) {
@@ -2659,7 +2663,7 @@ export class SauceElevationProfile {
             //line[1].yAxis = Math.min(newYMin + lineHeight + adjustment, maxEl);
         }
         if (this.showElevationMaxLine) {
-            const maxLine = allMarkLines.find(x => x.some(y => y.id === "maxLine"));
+            const maxLine = allMarkLines.find(x => Array.isArray(x) && x.some(y => y.id === "maxLine"));
             const maxElIdx = visibleRange.indexOf(maxVisibleEl);
             const maxElDist = visibleRangeDist[maxElIdx];
             const relOffset = (maxElDist - visibleRangeDist[0]) / (visibleRangeDist.at(-1) - visibleRangeDist[0]);
