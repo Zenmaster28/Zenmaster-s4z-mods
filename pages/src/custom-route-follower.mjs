@@ -130,7 +130,7 @@ export async function main() {
         exitIntersections = [];
         customRouteManifest = selfData.zenCustomRoute;
         worldMeta = worldList.find(x => x.courseId == selfData.zenCustomRoute.courseId);
-        customRouteData = zen.buildRouteData(selfData.zenCustomRoute, selfData.zenCustomRoute.courseId, courseRoads, worldMeta);
+        customRouteData = await zen.buildRouteData(selfData.zenCustomRoute, selfData.zenCustomRoute.courseId, courseRoads, worldMeta);
         customRouteData.manifestIntersections = [];
         let i = -1;        
         console.log("customrouteData.manifest", customRouteData.manifest)
@@ -238,11 +238,11 @@ function getNextRoadIntersection(rp, roadIntersections, reverse) {
     }
 };
 
-function setupCustomRoute(customRoute, courseId, courseRoads, worldMeta) {
+async function setupCustomRoute(customRoute, courseId, courseRoads, worldMeta) {
     customRouteManifest = customRoute;
     allCustomRouteIntersections = zen.getManifestIntersections(customRouteManifest.manifest, courseId, courseRoads);   
     console.log("allCustomRouteIntersections", allCustomRouteIntersections) 
-    customRouteData = zen.buildRouteData(customRouteManifest, courseId, courseRoads, worldMeta);
+    customRouteData = await zen.buildRouteData(customRouteManifest, courseId, courseRoads, worldMeta);
     customRouteData.manifestIntersections = [];
     customRouteIntersections = allCustomRouteIntersections;
     console.log("customRouteData", customRouteData)
@@ -272,7 +272,7 @@ async function _processWatchingv2(watching) {
     if (watching.zenCustomRoute?.ts != customRouteManifest.ts) {
         courseRoads = await zen.generateRoadData(watching.zenCustomRoute.courseId);
         worldMeta = worldList.find(x => x.courseId == watching.zenCustomRoute.courseId);
-        setupCustomRoute(watching.zenCustomRoute, courseId, courseRoads, worldMeta);
+        await setupCustomRoute(watching.zenCustomRoute, courseId, courseRoads, worldMeta);
         setCueSheet();
         const cueSheetListOutput = zen.generateCueSheet(allCustomRouteIntersections);
         cueSheetDiv.innerHTML = cueSheetListOutput;

@@ -647,7 +647,7 @@ async function applyRoutev4(pathOptions) {
                 routeManifest.manifest.push(m);
             }
         }
-        routeData = zen.buildRouteData(routeManifest, courseId, courseRoads, worldMeta);
+        routeData = await zen.buildRouteData(routeManifest, courseId, courseRoads, worldMeta);
         const routeElevation = zen.calcElevationGain(routeData.elevations)
         distanceSelect.value = parseInt(routeData.distances.at(-1));
         elevationSelect.value = parseInt(routeElevation)
@@ -687,7 +687,7 @@ async function applyRoutev4(pathOptions) {
                     if (row.className == "option") {
                         const optionIdx = row.cells[2].innerText;
                         const optionManifest = pathOptions[optionIdx];
-                        const optionData = zen.buildRouteData(optionManifest, courseId, courseRoads, worldMeta);
+                        const optionData = await zen.buildRouteData(optionManifest, courseId, courseRoads, worldMeta);
                         _routeHighlights.push(
                             zwiftMap.addHighlightPath(optionData.curvePath, 'tmpOptionHighlight', {width: 0.5, color: 'yellow'})
                         );
@@ -695,7 +695,7 @@ async function applyRoutev4(pathOptions) {
                     if (row.className == "wayPoint") {
                         const wpIdx = row.cells[2].innerText;
                         const wpManifest = {manifest: customRouteSteps.manifest[wpIdx]};
-                        const wpData = zen.buildRouteData(wpManifest, courseId, courseRoads, worldMeta);
+                        const wpData = await zen.buildRouteData(wpManifest, courseId, courseRoads, worldMeta);
                         _routeHighlights.push(
                             zwiftMap.addHighlightPath(wpData.curvePath, 'tmpOptionHighlight', {width: 0.5, color: 'yellow'})
                         );
@@ -728,7 +728,7 @@ async function applyRoutev4(pathOptions) {
                                 routeManifest.manifest.push(m);
                             }
                         };
-                        routeData = zen.buildRouteData(routeManifest, courseId, courseRoads, worldMeta);
+                        routeData = await zen.buildRouteData(routeManifest, courseId, courseRoads, worldMeta);
                         const routeElevation = zen.calcElevationGain(routeData.elevations)
                         distanceSelect.value = parseInt(routeData.distances.at(-1));
                         elevationSelect.value = parseInt(routeElevation)
@@ -752,7 +752,7 @@ async function applyRoutev4(pathOptions) {
         buildCueSheet(routeManifest);
         let exitCustomRouteIntersections = allCustomRouteIntersections.filter(x => x.roadExit);
         console.log("exitCustomRouteIntersections", exitCustomRouteIntersections)
-        let customRouteData = zen.buildRouteData(routeManifest, courseId, courseRoads, worldMeta);
+        let customRouteData = await zen.buildRouteData(routeManifest, courseId, courseRoads, worldMeta);
         customRouteData.manifestIntersections = [];
         let i = -1;
         const epsilon = 1e-4;
@@ -1108,7 +1108,7 @@ async function loadCustomRoute() {
         };
     };    
     
-    const chosenRouteData = zen.buildRouteData(chosenRoute, courseId, courseRoads, worldMeta);
+    const chosenRouteData = await zen.buildRouteData(chosenRoute, courseId, courseRoads, worldMeta);
     customRouteSteps.manifest = [chosenRouteData.manifest];
     applyRoutev4();
     startingSpawnPoint = chosenRouteData.spawnPoint;
@@ -1133,7 +1133,7 @@ async function loadRouteJson(jsonFile) {
             spawnPoint.style.visibility = "";
         };
     }; 
-    const jsonRouteData = zen.buildRouteData(jsonFile, courseId, courseRoads, worldMeta);
+    const jsonRouteData = await zen.buildRouteData(jsonFile, courseId, courseRoads, worldMeta);
     console.log(jsonRouteData)
     customRouteSteps.manifest = [jsonRouteData.manifest];
     applyRoutev4();
