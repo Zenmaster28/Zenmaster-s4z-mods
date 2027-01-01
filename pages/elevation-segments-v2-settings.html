@@ -131,7 +131,7 @@
                     </label>
                     <label title="Estimate of how long it will take to reach the next segment/arch.  It's a very rough estimate using your average speed over the last few seconds - easily influenced by terrain.">
                         <key>&nbsp;&nbsp;- Estimate time remaining:</key>
-                        <input type="checkbox" name="estimateTimeToNext">
+                        <input type="checkbox" name="estimateTimeToNext" data-depends-on="showNextSegment">
                     </label>
                     <label title="Show the possible powerups at the next arch banner (events only)">
                         <key data-added="2024-09-02">&nbsp;&nbsp;- Show event powerups:</key>
@@ -287,6 +287,11 @@
                     </div> 
                 </section>
                 <section id="segments" class="hidden">
+                    <label title="Controls the size of the font for text">
+                        <key>Font scaling:</key>
+                        <input type="range" name="fontScale" min="0.5" max="2" step="0.1"/>
+                        <input type="number" name="fontScale" min="0.5" max="2" step="0.1" style="--size: 5"/>
+                    </label>
                     <label title="Where to indicate the name of the segment, the start line, the finish line or not at all">
                         <key>Segment name position:</key>
                         <select name="segmentNamePosition">
@@ -399,12 +404,7 @@
                         <input type="checkbox" name="zoomClickAndDrag">
                     </label>
                 </section>
-                <section id="window" class="hidden">
-                    <label title="Controls the size of the font for text">
-                        <key>Font scaling:</key>
-                        <input type="range" name="fontScale" min="0.5" max="2" step="0.1"/>
-                        <input type="number" name="fontScale" min="0.5" max="2" step="0.1" style="--size: 5"/>
-                    </label>
+                <section id="window" class="hidden">                    
                     <label title="The number of configurable data fields to show in the top right corner">
                         <key>Data fields:</key>
                         <input type="number" name="fields"/>
