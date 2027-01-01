@@ -68,19 +68,10 @@
                 </div>
             </header>
         </div>
-    <!--
-        <nav class="page-nav">
-            <a href="#top">Top</a>
-            <a href="#gradient">Gradient options</a>
-            <a href="#segments">Segment display options</a>
-            <a href="#zoom">Zoom options</a>
-            <a href="#window">Windows options</a>
-        </nav>
-    -->
         <div id="tabs">
             <div id="tabTop" class="tab active" data-section="top">Main</div>
             <div id="tabPins" class="tab" data-section="pins">Pins</div>
-            <div id="tabSegments" class="tab" data-section="segments">Display</div>
+            <div id="tabSegments" class="tab" data-section="segments">Lines / colors / text</div>
             <div id="tabZoom" class="tab" data-section="zoom">Zoom</div>
             <div id="tabWindows" class="tab"data-section="window">Window</div>
         </div>
@@ -88,7 +79,7 @@
             <form class="section">
                 <section id="top">
                     
-                    <label>
+                    <label title="The color scheme for the route profile gradients">
                         <key data-added="2024-02-29">Gradient color scheme:</key>
                         <select name="colorScheme">
                             <option value="sauce">Sauce</option>
@@ -100,7 +91,7 @@
                         </select>
                         <a href="elevation-segments-colors.html?width=1000&height=500&child-window" target="colors">Theme designer</a>
                     </label>
-                    <label>
+                    <label title="The opacity of the gradient colors (lower is more transparent)">
                         <key data-added="2024-03-20">Gradient color opacity:</key>
                         <input type="range" name="gradientOpacity" min="0" max="1" step="0.05"/>
                         <input type="number" name="gradientOpacity" min="0" max="1" step="0.05" style="--size: 5"/>
@@ -134,11 +125,11 @@
                         <key data-added="2023-12-05">Next segment data:</key>
                         <input type="checkbox" name="showNextSegment"/>
                     </label>
-                    <label>
+                    <label title="Also show the distance to the end of the segment">
                         <key data-added="2025-03-18">&nbsp;&nbsp;- Include distance to end</key>
                         <input type="checkbox" name="showNextSegmentFinish" data-depends-on="showNextSegment"/>
                     </label>
-                    <label>
+                    <label title="Estimate of how long it will take to reach the next segment/arch.  It's a very rough estimate using your average speed over the last few seconds - easily influenced by terrain.">
                         <key>&nbsp;&nbsp;- Estimate time remaining:</key>
                         <input type="checkbox" name="estimateTimeToNext">
                     </label>
@@ -151,11 +142,11 @@
                         <key data-added="2023-12-02">Show lap markers:</key>
                         <input type="checkbox" name="showLapMarker" checked/>
                     </label>
-                    <label title="Indicate what the max elevation is with a horizontal line on the chart">
+                    <label title="Indicate what the max elevation is with a horizontal line on the chart.  When zoomed in, it shows the max visible elevation and other options defined below">
                         <key data-added="2023-11-01">Show max elevation:</key>
                         <input type="checkbox" name="showElevationMaxLine" checked/>
                     </label>
-                    <label>
+                    <label title="The style of the max elevation line">
                         <key>&nbsp;&nbsp;- line style:</key>
                         <select name="maxLineType" data-depends-on="showElevationMaxLine"/>
                             <option value="solid">Solid</option>
@@ -186,12 +177,12 @@
                         <key data-added="2024-08-21">Show a line ahead:</key>
                         <input type="checkbox" name="showLineAhead">
                     </label>
-                    <label>
+                    <label title="How far ahead of you the line should be.">
                         <key>&nbsp;&nbsp;- meters:</key>
                         <input type="range" name="distanceAhead" min="500" max="5000" step="500" data-depends-on="showLineAhead">
                         <input type="number" name="distanceAhead" min="500" max="5000" step="500">
                     </label>
-                    <label>
+                    <label title="The style and color of the line ahead of you">
                         <key>&nbsp;&nbsp;- line style:</key>
                         <select name="aheadLineType" data-depends-on="showLineAhead"/>
                             <option value="solid">Solid</option>
@@ -220,7 +211,7 @@
                             <key>Disable pin tilt:</key>
                             <input type="checkbox" name="disablePinTilt">
                         </label>
-                        <label>
+                        <label title="Show any active powerups above the pin using it">
                             <key>Show active Powerups:</key>
                             <input type="checkbox" name="showPinPowerups">
                             <input type="range" name="pinPuSize" min="0.1" max="1" step="0.1"/>
@@ -246,7 +237,7 @@
                             <input type="color" name="pinColorMarked">
                             <input type="text" name="pinColorMarked" size="7">
                         </label>
-                        <label>
+                        <label title="Show followed riders">
                             <key data-added="2026-01-10">&nbsp;&nbsp;- Riders I follow:</key>
                             <input type="checkbox", name="showFollowing">&nbsp;
                             <input type="color" name="pinColorFollowing">
@@ -269,11 +260,11 @@
                             <input type="checkbox" name="showEmphasisRiders">&nbsp;
                             <input type="text" name="emphasisRiders" size="40">
                         </label>
-                        <label>
+                        <label title="Show the distance gap to emphasized riders">
                             <key>&nbsp;&nbsp;- show distance gap:</key>
                             <input type="checkbox" name="showDistanceGap" data-depends-on="showEmphasisRiders">
                         </label>
-                        <label>
+                        <label title="Show the time gap to emphasized riders">
                             <key>&nbsp;&nbsp;- show time gap:</key>
                             <input type="checkbox" name="showTimeGap" data-depends-on="showEmphasisRiders">
                         </label>
@@ -296,7 +287,7 @@
                     </div> 
                 </section>
                 <section id="segments" class="hidden">
-                    <label>
+                    <label title="Where to indicate the name of the segment, the start line, the finish line or not at all">
                         <key>Segment name position:</key>
                         <select name="segmentNamePosition">
                             <option value="start">Start</option>
@@ -304,18 +295,18 @@
                             <option value="none">None</option>                        
                         </select>
                     </label>
-                    <label>
+                    <label title="What direction to run the text of the segment name">
                         <key data-added="2025-10-08">Segment text direction:</key>
                         <select name="segmentTextDirection">
                             <option value="top">Top to bottom</option>
                             <option value="bottom">Bottom to top</option>
                         </select>
                     </label>
-                    <label>
+                    <label title="The color of the name of the segment">
                         <key>Text color:</key>
                         <input type="color" name="textColor">
                     </label>
-                    <label title="What to do when a segment name is too long to fully display in the alloted space.">
+                    <label title="What to do when a segment name is too long to fully display in the available space.">
                         <key>Long segment names:</key>
                         <select name="longSegmentNames">
                             <option value="truncate">Truncate</option>
@@ -333,11 +324,11 @@
                         <input type="range" name="lineLength" min="10" max="100" step="5"/>
                         <input type="number" name="lineLength" min="10" max="100" step="5" style="--size: 6"/>
                     </label> 
-                    <label>
+                    <label title="The color of segment/arch lines">
                         <key>Line color:</key>
                         <input type="color" name="lineColor">
                     </label>                   
-                    <label>
+                    <label title="What kind of shading to show along segments.">
                         <key>Segment Shading:</key>
                         <select name="segmentShading">
                             <option value="both">Top & Bottom</option>
@@ -347,11 +338,11 @@
                             <option value="none">None</option>
                         </select>
                     </label>
-                    <label>
+                    <label title="The color of segment shading.">
                         <key>&nbsp;&nbsp;- Shading color:</key>
                         <input type="color" name="segmentShadingColor">
                     </label>
-                    <label>
+                    <label title="How thick the segment shading should be when not full">
                         <key>&nbsp;&nbsp;- Shading thickness:</key>
                         <input type="range" name="shadingThickness" min="0.5" max="10" step="0.5"/>
                         <input type="number" name="shadingThickness" min="0.5" max="10" step="0.5" style="--size: 5"/>
@@ -368,11 +359,11 @@
                         <key data-added="2024-02-05">Single lap view</key>
                         <input type="checkbox" name="singleLapView">
                     </label>
-                    <label title="Zoom into show the specified number of meters ahead.">
+                    <label title="Zoom into the route.">
                         <key data-added="2024-02-06">Profile zoom </key>
                         <input type="checkbox" name="profileZoom" data-depends-on="!singleLapView">                    
                     </label>
-                    <label>
+                    <label title="Zoom from the current location to the end of the route">
                         <key data-added="2024-11-21">&nbsp;&nbsp;- remaining route</key>
                         <input type="checkbox" name="zoomRemainingRoute" data-depends-on="profileZoom">
                     </label>
@@ -386,7 +377,7 @@
                         <input type="range" name="behindDistance" min="100" max="2000" step="100" data-depends-on="profileZoom"/>
                         <input type="number" name="behindDistance" min="100" max="2000" step="100" style="--size: 7" data-depends-on="profileZoom"/> meters
                     </label>
-                    <label>
+                    <label title="Zoom into the next segment">
                         <key data-added="2024-03-21">Zoom to next segment:</key>
                         <input type="checkbox" name="zoomNextSegment" >
                     </label>
@@ -394,22 +385,22 @@
                         <key data-added="2024-06-11">&nbsp;&nbsp;- Only when within<br>&nbsp;&nbsp;&nbsp;&nbsp;approach distance </key>
                         <input type="checkbox" name="zoomSegmentOnlyWithinApproach" data-depends-on="zoomNextSegment">
                     </label>
-                    <label>    
+                    <label title="How much of the route to show ahead of the segment">    
                         <key data-added="2024-03-21">&nbsp;&nbsp;- Show the approaching </key>                
                         <input type="range" name="zoomNextSegmentApproach" min="100" max="1000" step="100" data-depends-on="zoomNextSegment"/>
                         <input type="number" name="zoomNextSegmentApproach" min="100" max="1000" step="100" style="--size: 7" data-depends-on="zoomNextSegment"/> meters
                     </label>
-                    <label>
+                    <label title="Zoom into the route using a mouse wheel.  Note that this overrides any other zoom preferences so you need to manually zoom back out either with the wheel or by clicking the Zoom out button.">
                         <key>Zoom with mouse wheel:</key>
                         <input type="checkbox" name="zoomOnMouseWheel">
                     </label>
-                    <label>
-                        <key title="Turn this off to use pinch zoom on a touch screen">Zoom with click and drag:</key>
+                    <label title="Zoom into the route by clicking and dragging on a section.  Turn this off to use pinch zoom on a touch screen">
+                        <key>Zoom with click and drag:</key>
                         <input type="checkbox" name="zoomClickAndDrag">
                     </label>
                 </section>
                 <section id="window" class="hidden">
-                    <label>
+                    <label title="Controls the size of the font for text">
                         <key>Font scaling:</key>
                         <input type="range" name="fontScale" min="0.5" max="2" step="0.1"/>
                         <input type="number" name="fontScale" min="0.5" max="2" step="0.1" style="--size: 5"/>
@@ -418,13 +409,13 @@
                         <key>Data fields:</key>
                         <input type="number" name="fields"/>
                     </label> 
-                    <label>
+                    <label title="The transparency of the data fields in the upper left and right corners">
                         <key>Data transparency:</key>
                         <input type="range" name="dataTransparency" min="0" max="1" step="0.05"/>
                         <input type="number" name="dataTransparency" min="0" max="1" step="0.05" style="--size: 6"/>
                     </label>  
                     
-                    <label>
+                    <label title="Override the default Sauce theme for this window.">
                         <key>Theme override:</key>
                         <select is="sauce-theme" override></select>
                     </label>                
@@ -432,19 +423,19 @@
                         <key>Solid background:</key>
                         <input type="checkbox" name="solidBackground"/>
                     </label>
-                    <label>
+                    <label title="The solid background color">
                         <key>Background color:</key>
                         <input type="color" name="backgroundColor" data-depends-on="solidBackground"/>
                         <input type="text" name="backgroundColor" data-depends-on="solidBackground" size="7"/>
                     </label>
                                  
                     <hr/>
-                    <label>
+                    <label title="Export the segment markers and your current location to the athlete data for use by other mods like O101">
                         <key>Export segment data<br>for other mods:</key>
                         <input type="checkbox" name="setAthleteSegmentData" data-depends-on="showSegmentStart">
                     </label>
-                    <label>
-                        <key title="May increase CPU usage!">Fast updates:</key>
+                    <label title="Update pin locations at a higher frequency if possible.  May increase CPU usage!">
+                        <key>Fast updates:</key>
                         <input type="checkbox" name="fastUpdates">
                     </label>
                 </section>
