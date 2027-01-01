@@ -39,7 +39,7 @@ const defaults = {
     showFollowing: false,
     showAllRiders: true,
     showRobopacers: false,
-    showRobopacersGap: false,
+    showRobopacersGap: true,
     showLeaderSweep: false,
     showGroups: false,
     pinColor: "#ff430e",
