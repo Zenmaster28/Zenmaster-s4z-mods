@@ -215,6 +215,49 @@ async function applyCourse() {
     }
 }
 
+async function processStates(states) {
+    if (!inGame) {
+        await initialize();
+    }            
+    
+    if (elProfile) {
+        elProfile.renderAthleteStates(states);
+    }
+};
+
+async function processGroups(groups) {
+    const states = [];
+    const ts = Date.now();
+    const maxGroupSize = Math.max(1, ...groups.map(x => x.athletes.length));
+    for (let group of groups) {
+        let proportion;
+        if (group.athletes.length > 1) {
+            proportion = (group.athletes.length - 1) / (maxGroupSize);
+        } else {
+            proportion = 0;
+        }
+        let groupState;
+        if (group.watching) {
+            continue;            
+        } else if (group.gap < 0) {
+            groupState = group.athletes.at(-1);
+        } else (
+            groupState = group.athletes[0]
+        );
+        groupState.state.groupProportion = proportion;
+        groupState.state.isGroup = true;
+        groupState.state.groupSize = group.athletes.length;
+        groupState.state.groupTS = ts;
+        groupState.state.athleteId = group.watching ? groupState.state.athleteId : group.id || groupState.state.athleteId;
+        states.push(groupState.state);
+    };
+    elProfile.groups = groups;
+    elProfile.groupTS = ts;
+    if (states.length > 0) {
+        elProfile.renderAthleteStates(states);
+    }
+}
+
 export async function main() {
     Common.initInteractionListeners();
     Common.setBackground(settings);
@@ -294,68 +337,10 @@ export async function main() {
             }
         }, 3333);
         if (!settings.showGroups) {
-            Common.subscribe('states', async states => {
-                if (!inGame) {
-                    await initialize();
-                }            
-                
-                if (elProfile) {
-                    elProfile.renderAthleteStates(states);
-                }
-            }); 
-            /*
-            Common.subscribe('nearby', nearby => {
-                //console.log("nearby", nearby)
-                elProfile.nearby = nearby;
-                return;
-            });
-            */
-        };
-        
-        if (settings.showGroups) {
-            Common.subscribe('groups', groups => {
-                const states = [];
-                const ts = Date.now();
-                const maxGroupSize = Math.max(1, ...groups.map(x => x.athletes.length));
-                for (let group of groups) {
-                    let proportion;
-                    if (group.athletes.length > 1) {
-                        proportion = (group.athletes.length - 1) / (maxGroupSize);
-                    } else {
-                        proportion = 0;
-                    }
-                    let groupState;
-                    if (group.watching) {
-                        continue;
-                        groupState = group.athletes.find(x => x.watching);
-                        if (!groupState) {
-                            console.warn("Missing watching state!")
-                        }
-                    } else if (group.gap < 0) {
-                        groupState = group.athletes.at(-1);
-                    } else (
-                        groupState = group.athletes[0]
-                    );
-                    groupState.state.groupProportion = proportion;
-                    groupState.state.isGroup = true;
-                    groupState.state.groupSize = group.athletes.length;
-                    //groupState.state.groupSpeed = group.speed;
-                    //groupState.state.groupPower = group.power;
-                    //groupState.state.groupWeight = group.weight;
-                    //groupState.state.groupGapEst = group.isGapEst;
-                    groupState.state.groupTS = ts;
-                    groupState.state.athleteId = group.watching ? groupState.state.athleteId : group.id || groupState.state.athleteId;
-                    states.push(groupState.state);
-                };
-                elProfile.groups = groups;
-                elProfile.groupTS = ts;
-                //console.log("states", states)
-                if (states.length > 0) {
-                    elProfile.renderAthleteStates(states);
-                }
-                //debugger
-            });
-        }
+            Common.subscribe('states', processStates)            
+        } else (
+            Common.subscribe('groups', processGroups)
+        );        
     }
     
     Common.settingsStore.addEventListener('set', async ev => {
@@ -448,8 +433,19 @@ export async function main() {
                 elProfile.el.style.setProperty('--profile-height', value / 100);
                 elProfile.chart.resize();
             }
-        } else if (['profileOverlay', 'fields', 'routeProfile', 'showGroups'].includes(key)) {
+        } else if (['fields'].includes(key)) {
             window.location.reload();
+        } else if (key === 'showGroups') {
+            elProfile[key] = value;
+            if (value) {
+                Common.unsubscribe('states', processStates);
+                elProfile.marks.clear();
+                Common.subscribe('groups', processGroups);
+            } else {
+                Common.unsubscribe('groups', processGroups);
+                elProfile.marks.clear();
+                Common.subscribe('states', processStates);                
+            }
         } else if (key === 'dataTransparency') {
             changeFontScale();
         } else if (key === 'pinName') {
