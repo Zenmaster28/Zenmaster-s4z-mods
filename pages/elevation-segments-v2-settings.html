@@ -311,6 +311,10 @@
                             <option value="bottom">Bottom to top</option>
                         </select>
                     </label>
+                    <label>
+                        <key>Text color:</key>
+                        <input type="color" name="textColor">
+                    </label>
                     <label title="What to do when a segment name is too long to fully display in the alloted space.">
                         <key>Long segment names:</key>
                         <select name="longSegmentNames">
@@ -328,11 +332,11 @@
                         <key>Segment Line length %:</key>
                         <input type="range" name="lineLength" min="10" max="100" step="5"/>
                         <input type="number" name="lineLength" min="10" max="100" step="5" style="--size: 6"/>
-                    </label>
+                    </label> 
                     <label>
                         <key>Line color:</key>
                         <input type="color" name="lineColor">
-                    </label>
+                    </label>                   
                     <label>
                         <key>Segment Shading:</key>
                         <select name="segmentShading">
@@ -352,13 +356,6 @@
                         <input type="range" name="shadingThickness" min="0.5" max="10" step="0.5"/>
                         <input type="number" name="shadingThickness" min="0.5" max="10" step="0.5" style="--size: 5"/>
                     </label>
-                    
-                    <label>
-                        <key>Text color:</key>
-                        <input type="color" name="textColor">
-                    </label>
-                    
-                    
                     
                 </section>
                 <section id="zoom" class="hidden">

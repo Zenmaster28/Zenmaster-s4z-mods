@@ -365,9 +365,13 @@ th:last-child, td:last-child {
     text-align: center;
     position: relative;
 }
+.tab:not(.active) {
+    color: hsl(var(--theme-fg-hue), var(--theme-fg-sat), var(--theme-fg-light), 100%);
+    background-color: hsl(var(--theme-fg-hue), var(--theme-fg-sat), calc(var(--theme-fg-light) + 0% * var(--theme-fg-shade-dir)), 0.075);
+}
 .tab:not(.active):hover {
     color: hsl(var(--theme-fg-hue), var(--theme-fg-sat), var(--theme-fg-light), 100%);
-    background-color: hsl(var(--theme-fg-hue), var(--theme-fg-sat), calc(var(--theme-fg-light) + 0% * var(--theme-fg-shade-dir)), 0.1);
+    background-color: hsl(var(--theme-fg-hue), var(--theme-fg-sat), calc(var(--theme-fg-light) + 0% * var(--theme-fg-shade-dir)), 0.12);
 }
 .tab.active {
     border: 1px solid #ddd;
