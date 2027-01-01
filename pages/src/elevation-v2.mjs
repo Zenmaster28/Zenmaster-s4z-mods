@@ -219,7 +219,6 @@ export class SauceElevationProfile {
         this.roads = null;
         this.marks = new Map();
         this._statesQueue = [];
-        //this.activePowerUps = [];
         this._busy = false;
         this.onResize();
         this._resizeObserver = new ResizeObserver(() => this.onResize());
@@ -228,7 +227,8 @@ export class SauceElevationProfile {
         this.chart.on('datazoom', (zoomies) => { 
             const isWheelZoom = Array.isArray(zoomies.batch);
             if (isWheelZoom) {
-                if (zoomies.batch[0].start === 0 && zoomies.batch[0].end === 100) {
+                const currentZoom = this.chart.getOption().dataZoom;
+                if (currentZoom[0].start === 0 && currentZoom[0].end === 100) {
                     // wheel zoom out fully
                     this.manualZoom = false;
                     document.getElementById("unZoom").classList.add("hidden")
@@ -242,16 +242,6 @@ export class SauceElevationProfile {
             //console.log(`Zoom range: ${zoomies.startValue} - ${zoomies.endValue}`)
             this.onZoom(zoomies);
         });
-        /*
-        this.chart.dispatchAction({
-            type: 'takeGlobalCursor',
-            key: 'brush',
-            brushOption: {
-                brushType: 'lineX',
-                brushMode: 'single'
-            }
-        });
-        */
        
         this.chart.on('brushEnd', function (params) {
             //console.log("brushEnd", params)
