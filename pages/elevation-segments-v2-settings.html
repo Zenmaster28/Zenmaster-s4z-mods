@@ -91,10 +91,15 @@
                         </select>
                         <a href="elevation-segments-colors.html?width=1000&height=500&child-window" target="colors">Theme designer</a>
                     </label>
+                    <label title="Only applies to the Sauce color Scheme">
+                        <key>Steepness factor:</key>
+                        <input type="range" name="sauceSteepness" min="0.01" max="0.2" step="0.01"/>
+                        <input type="number" name="sauceSteepness" min="0.01" max="0.2" step="0.01" style="--size: 7"/>
+                    </label>
                     <label title="The opacity of the gradient colors (lower is more transparent)">
                         <key data-added="2024-03-20">Gradient color opacity:</key>
                         <input type="range" name="gradientOpacity" min="0" max="1" step="0.05"/>
-                        <input type="number" name="gradientOpacity" min="0" max="1" step="0.05" style="--size: 5"/>
+                        <input type="number" name="gradientOpacity" min="0" max="1" step="0.05" style="--size: 7"/>
                     </label>
                     <label title="Show PowerUp arches">
                         <key>Show PowerUp arches:</key>
@@ -374,8 +379,8 @@
                     </label>
                     <label title="How far ahead to display">    
                         <key data-added="2024-02-06">&nbsp;&nbsp;- Show the next </key>                
-                        <input type="range" name="forwardDistance" min="1000" max="50000" step="500" data-depends-on="!zoomRemainingRoute"/>
-                        <input type="number" name="forwardDistance" min="1000" max="50000" step="500" style="--size: 7" data-depends-on="!zoomRemainingRoute"/> meters
+                        <input type="range" name="forwardDistance" min="1000" max="50000" step="500" data-depends-on="profileZoom"/>
+                        <input type="number" name="forwardDistance" min="1000" max="50000" step="500" style="--size: 7" data-depends-on="profileZoom"/> meters
                     </label>
                     <label title="How far behind to display">    
                         <key data-added="2025-03-01">&nbsp;&nbsp;- Show the previous </key>                

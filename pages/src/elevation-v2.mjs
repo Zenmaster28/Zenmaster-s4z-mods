@@ -517,9 +517,9 @@ export class SauceElevationProfile {
             const end = Common.binarySearchClosest(distances, x.offset + preludeDist + x.distance);
             const endDistance = x.offset + preludeDist + x.distance;
             const thisSegment = segmentCache.get(x.id);
-            const segmentRoad = this.roads.find(road => road.id === thisSegment.roadId);
-            const startPoint = segmentRoad.curvePath.pointAtRoadPercent(thisSegment.roadStart);
-            const endPoint = segmentRoad.curvePath.pointAtRoadPercent(thisSegment.roadFinish);
+            const segmentRoad = this.roads?.find(road => road.id === thisSegment.roadId);
+            const startPoint = segmentRoad?.curvePath.pointAtRoadPercent(thisSegment.roadStart);
+            const endPoint = segmentRoad?.curvePath.pointAtRoadPercent(thisSegment.roadFinish);
             const startElevation = Common.zToAltitude(worldMeta, startPoint[2]);
             const endElevation = Common.zToAltitude(worldMeta, endPoint[2]);
             const zenGrade = (endElevation - startElevation) / (endDistance - startDistance);
@@ -2703,7 +2703,8 @@ export class SauceElevationProfile {
             ranges = customRanges;
         } else {
             this.routeColorStops = distances.map((x, i) => {
-                const steepness = Math.abs(grades[i] / 0.12);
+                const steepness = Math.abs(grades[i] / this.sauceSteepness);
+                //const steepness = Math.abs(grades[i] / 0.05);
                 const color = Color.fromRGB(steepness, 0.4, 0.5 * steepness)
                     .lighten(-0.25)
                     .saturate(steepness - 0.33);
@@ -2881,7 +2882,7 @@ export class SauceElevationProfile {
             series: [{
                 name: "Elevation", 
                 areaStyle: {
-                    opacity: opacity
+                    opacity: this.colorScheme != "sauce" ? opacity : 0.7
                 }
             }]
         });

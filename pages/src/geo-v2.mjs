@@ -98,7 +98,8 @@ const defaults = {
     estimateTimeToNext: true,
     emphasisOpacity: 0.5,
     showDistanceGap: true,
-    showTimeGap: true
+    showTimeGap: true,
+    sauceSteepness: 0.12
 }
 Common.settingsStore.setDefault(defaults);
 
@@ -467,7 +468,7 @@ export async function main() {
             elProfile[key] = value;
             elProfile.setYAxisMinimum();
             elProfile.setYAxis();
-        } else if (key === 'gradientOpacity') {
+        } else if (key === 'gradientOpacity' || key === 'sauceSteepness') {
             elProfile[key] = value;
             elProfile.setOpacity(value);
             elProfile.updateColorStops();
