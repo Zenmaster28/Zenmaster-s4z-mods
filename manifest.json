@@ -4,7 +4,7 @@
     "description": "Arend's Mod Collection for S4Z",
     "author": "Arend teRaa",
     "website_url": "https://github.com/Zenmaster28/Zenmaster-s4z-mods",
-    "version": "1.9.9",
+    "version": "2.0.0",
     "content_js": [
         "pages/src/data-fields.js"
     ],
@@ -110,7 +110,21 @@
                 "x": -300,
                 "y": 100
             }
-        },        
+        },
+        {
+            "file": "pages/elevation-v2.html",
+            "id": "elevation-v2",
+            "name": "Route Profile V2",
+            "description": "Route Profile v2",
+            "overlay": true,
+            "frame": false,
+            "default_bounds": {
+                "width": 800,
+                "height": 300,
+                "x": 200,
+                "y": -300
+            }
+        },
         {
             "file": "pages/elevation-segments.html",
             "id": "Route-Profile with segments",
