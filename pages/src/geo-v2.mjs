@@ -71,7 +71,7 @@ const defaults = {
     showXaxis: false,
     xAxisIncrements: 0,
     lineSize: 1.0,
-    lineLength: 50,
+    lineLength: 65,
     lineType: 'solid',
     lineTypeFinish: "[5, 10]",
     lineColor: "#ffffff",
