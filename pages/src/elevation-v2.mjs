@@ -91,8 +91,7 @@ export class SauceElevationProfile {
     leadinColor = '#37f';
     weldColor = '#fa0';
 
-    constructor(elOptions) {    
-        //console.log("elOptions", elOptions)    
+    constructor(elOptions) {
         for (let [key, value] of Object.entries(elOptions)) {
             this[key] = value;
         };
@@ -106,7 +105,6 @@ export class SauceElevationProfile {
         this.cats = ["A", "B", "C", "D", "E"];
         if (this.lineTypeFinish.includes("[")) {
             this.lineTypeFinish = JSON.parse("[" + this.lineTypeFinish + "]")[0];
-            //console.log("this.lineTypeFinish", this.lineTypeFinish)
         };        
         this.beaconSubs = [];
         this.watchingSpeedData = [];
@@ -146,10 +144,6 @@ export class SauceElevationProfile {
                         if (this.menu?.style.display === 'block') {
                             this.hideContextMenu();
                         }
-                        /*
-                        if (entry.componentType !== 'series') {
-                            debugger;
-                        */
                         if (noted.has(entry.seriesId)) {
                             continue;
                         }
@@ -160,19 +154,13 @@ export class SauceElevationProfile {
                             const {segment, grade} = entry.value[2];
                             const hDist = H.distance(segment.distance, {suffix: true, html: true});
                             const hGrade = this._tooltipGrade(grade);
-                            //console.log("entry", entry)
-                            //debugger
-                            //const segmentStart = parseInt(entry.data[2].offset);
                             const segmentStart = this._distances[entry.value[2].start];
-                            //const segmentEnd = parseInt(entry.data[2].offset + entry.data[2].distance);
                             const segmentEnd = this._distances[entry.value[2].end];
                             let segmentOutput = "";
                             segmentOutput += H.distance(segmentStart, {suffix: true, html: true});
                             segmentOutput += " &#x21E2; ";
                             segmentOutput += H.distance(segmentEnd, {suffix: true, html: true});
-                            //const segmentOutput = `${(segmentStart / 1000).toFixed(1)}km &#x21E2; ${(segmentEnd / 1000).toFixed(1)}km`;                            
                             notables.push(`${entry.seriesName}: ${hDist} ${hGrade}<br>${segmentOutput}`);
-                            //console.log("segment entry", entry)
                         } else if (entry.seriesId.startsWith('sector-')) {
                             const {distance} = entry.value[2];
                             const hDist = H.distance(distance, {suffix: true, html: true});
@@ -236,15 +224,11 @@ export class SauceElevationProfile {
                     this.manualZoom = true;
                     document.getElementById("unZoom").classList.remove("hidden")
                 }
-                //console.log("manualZoom", this.manualZoom);
             }
-            //console.log('zoomies', zoomies)
-            //console.log(`Zoom range: ${zoomies.startValue} - ${zoomies.endValue}`)
             this.onZoom(zoomies);
         });
        
         this.chart.on('brushEnd', function (params) {
-            //console.log("brushEnd", params)
             const areas = params.areas;
 
             if (!areas.length) {
@@ -337,8 +321,6 @@ export class SauceElevationProfile {
         this._updateFontSizes();
         this.chart.resize();
         this.updateMarklines();
-        //const axisPad = this.em(0.2);
-        //const tooltipSize = 0.5;
         const topMargin = this.disableAthletePoints ? 0.1 : 1;
         this.chart.setOption({
             grid: {top: this.em(topMargin), right: 0, bottom: 0, left: 0},
@@ -467,7 +449,6 @@ export class SauceElevationProfile {
         });
         this.setData(distances, elevations, grades, {arches, segments});
         const prelude = "";        
-        //this.zenSegmentData = await this.setSegmentData(prelude, {segments, arches});
         this.setSegmentDataFromChart();
 
     }
@@ -500,8 +481,6 @@ export class SauceElevationProfile {
             this.routeId = id;
             this.eventPowerups = [];
         }
-        //this.route = await Common.getRoute(this.routeId, {prelude});
-        //this.route = await zen.getZenRoute(this.routeId, {prelude});
         this.route = await zen.validateSegments(this.routeId, {prelude});
         if (!this.route) {
             console.warn("Route not found:", this.routeId);
@@ -515,19 +494,10 @@ export class SauceElevationProfile {
             this.zenCustomRouteTs = null;
             this.zenCustomRoute = false;
         }
-        //debugger
-        /*
-        const segmentIds = new Set(this.route.segments.map(x => x.id)
-            .concat(this.route.arches.map(x => x.segmentId)));
-        const segmentMap = new Map((await Common.getSegments(Array.from(segmentIds))).map(x => [x.id, x]));
-        */
-        // Not all arches match segments but they can provide powerups.
         
         const worldMeta = worldList.find(x => x.courseId === this.route.courseId); 
-        //const courseRoads = await Common.getRoads(this.route.courseId);
         const segmentCacheIds = Array.from(new Set(this.route.segments
             .map(x => x.id).concat(this.route.arches.map(x => x.segmentId))));
-        //debugger
         const segmentCache = new Map((await Common.getSegments(segmentCacheIds)).map(x => [x.id, x]));
         this.routePrelude = prelude;
         this.curvePath = this.route.curvePath.slice(); // XXX kill
@@ -541,33 +511,27 @@ export class SauceElevationProfile {
         const lapSectIdx = this.route.sections.findIndex(x => !x.leadin && !x.weld);
         this.lapStartIndex = this.curvePath.nodes.findIndex(x => x.index === lapSectIdx);
         const preludeDist = distances[this.lapStartIndex];
-        //debugger        
         const allSegments = this.route.segments.map(x => {
             const start = Common.binarySearchClosest(distances, x.offset + preludeDist);
             const startDistance = x.offset + preludeDist;
             const end = Common.binarySearchClosest(distances, x.offset + preludeDist + x.distance);
             const endDistance = x.offset + preludeDist + x.distance;
             const thisSegment = segmentCache.get(x.id);
-            //const segmentRoad = courseRoads.find(road => road.id === thisSegment.roadId);
             const segmentRoad = this.roads.find(road => road.id === thisSegment.roadId);
             const startPoint = segmentRoad.curvePath.pointAtRoadPercent(thisSegment.roadStart);
             const endPoint = segmentRoad.curvePath.pointAtRoadPercent(thisSegment.roadFinish);
             const startElevation = Common.zToAltitude(worldMeta, startPoint[2]);
             const endElevation = Common.zToAltitude(worldMeta, endPoint[2]);
-            //debugger
-            //return {...x, start, end, segment: segmentMap.get(x.id)};
             const zenGrade = (endElevation - startElevation) / (endDistance - startDistance);
             const grade = (elevations[end] - elevations[start]) / (distances[end] - distances[start]);
             return {...x, start, startDistance, startElevation, end, endDistance, endElevation, grade, zenGrade, segment: segmentCache.get(x.id)};
         });        
         const allArches = this.route.arches.map(x => ({
             ...x,
-            //segment: segmentMap.get(x.segmentId),
             segment: segmentCache.get(x.segmentId),
             index: Common.binarySearchClosest(distances, x.offset + preludeDist),
             startDistance: x.offset + preludeDist
         }));
-        //debugger
         const sectors = [];
         if (this.lapStartIndex) {
             if (!hideLaps) {
@@ -589,7 +553,6 @@ export class SauceElevationProfile {
         }];
         const segments = allSegments.filter(x => prelude === 'leadin' ? !x.weldOnly : !x.leadinOnly);
         const arches = allArches.filter(x => prelude === 'leadin' ? !x.weldOnly : !x.leadinOnly);
-        //debugger
         if (laps > 1) {
             const lapSlice = this.route.curvePath.slice(this.lapStartIndex);
             const lapDistances = this.route.distances.slice(this.lapStartIndex).map(x => x - preludeDist);
@@ -656,7 +619,6 @@ export class SauceElevationProfile {
                 }
             }
         }
-        //debugger
         if (distance) {
             while (distances[distances.length - 1] > distance) {
                 distances.pop();
@@ -679,11 +641,10 @@ export class SauceElevationProfile {
         }
         this.setData(distances, elevations, grades, {lapOffsets, segments, sectors, arches});
         this.setXAxis();        
-        this.setFontScale();
+        this.setFontScale();               
         this.updateMarklines();
-        this.setYAxis();
+        this.setYAxis(); 
         this.updateSegmentShading();
-        //this.zenSegmentData = await this.setSegmentData(prelude, {lapOffsets, segments, sectors, arches, laps});
         this.setSegmentDataFromChart();
         this.lapOffsets = lapOffsets;
         window.chart = this.chart;
@@ -698,12 +659,13 @@ export class SauceElevationProfile {
             });
         }
         console.log("this.route", this.route)
+        /*
         const chartMarkLines = this.chart.getOption().series[0].markLine.data.filter(x => Array.isArray(x) && x.some(y => y.id != "maxLine"));
         chartMarkLines.sort((a,b) => a[0].xAxis - b[0].xAxis);
         for (let i = 0;i < chartMarkLines.length; i++) {
             //console.log(`Chart Line ${i} ${chartMarkLines[i][0].xAxis}, zenLine ${this.zenSegmentData[i].markLine}`)
         }
-        //debugger
+        */
         return this.route;
     }
 
@@ -772,9 +734,9 @@ export class SauceElevationProfile {
                 }]);
             }
         }
-        //if (this.showElevationMaxLine) {
-            this.setMaxLine(distances, elevations, markLineData);
-        //}
+        
+        this.setMaxLine(distances, elevations, markLineData);
+        
         if (options.markLines) {
             markLineData.push(...options.markLines);
         }
@@ -804,9 +766,7 @@ export class SauceElevationProfile {
                     lineStyle: {width: 0},
                     emphasis: {
                         areaStyle: {
-                            opacity: this.colorScheme != "sauce" ? (this.gradientOpacity + 0.2) : 0.5,
-                            //opacity: sector.opacity != null ? sector.opacity + 0.1 : 0.5,
-                            //opacity: this.colorScheme != "sauce" && this.segmentShading === "full" ? this.gradientOpacity + 0.2 : 0.5,
+                            opacity: this.colorScheme != "sauce" ? (this.gradientOpacity + 0.2) : 0.5
                         },
                     },
                     areaStyle: {
@@ -836,8 +796,6 @@ export class SauceElevationProfile {
                 this.routeSegmentRanges.push({
                     start: x.startDistance,
                     end: x.endDistance
-                    //start: distances[x.start],
-                    //end: distances[x.end]
                 })
                 seriesExtra.push({
                     ...commonSeriesOptions,
@@ -847,8 +805,7 @@ export class SauceElevationProfile {
                     smooth: true,
                     emphasis: {
                         areaStyle: {
-                            opacity: this.colorScheme != "sauce" ? (this.gradientOpacity + 0.2) : 0.5,
-                            //opacity: this.colorScheme != "sauce" && this.segmentShading === "full" ? this.gradientOpacity + 0.2 : 0.5,
+                            opacity: this.colorScheme != "sauce" ? (this.gradientOpacity + 0.2) : 0.5
                         },
                     },
                     lineStyle: loop ? {
@@ -866,32 +823,25 @@ export class SauceElevationProfile {
                     } : {
                         color: this.segmentShadingColor,
                         opacity: this.colorScheme != "sauce" ? (this.gradientOpacity + 0.1) : 0.4,
-                        //opacity: this.colorScheme != "sauce" && this.segmentShading === "full"? (this.gradientOpacity + 0.1) : 0.4,
                         origin: 'start',
                     },
                     data: loop || ((this.colorScheme != "sauce" || this.segmentShading === "none") && this.segmentShading != "full") ?
-                        //[[x.startDistance, segmentShadingHeight, x], [x.endDistance, segmentShadingHeight, x]] :
-                        //distances.slice(x.start, x.end + 1).map((xx, i) => [xx, elevations.at(i + x.start), x]) :
                         distances.slice(x.start, x.end + 1).map((xx, i) => [xx, segmentShadingHeight, x]) :
                         distances.slice(x.start, x.end + 1).map((xx, i) => [xx, elevations.at(i + x.start), x]),
                 });
-                //debugger
                 // nudge the start and end distances and elevations to more precise locations.  Probably should have a better way than this to do it
-                //if (this.segmentShading === "full" || this.colorScheme === "sauce") {
-                    seriesExtra.at(-1).data[0][0] = x.startDistance
-                    seriesExtra.at(-1).data[0][1] = x.startElevation
-                    seriesExtra.at(-1).data.at(-1)[0] = x.endDistance
-                    seriesExtra.at(-1).data.at(-1)[1] = x.endElevation
-                //}
-                //debugger
-                //if (this.showSegmentStart) {                    
-                    //const xAxis = distances[x.start];
+                
+                seriesExtra.at(-1).data[0][0] = x.startDistance
+                seriesExtra.at(-1).data[0][1] = x.startElevation
+                seriesExtra.at(-1).data.at(-1)[0] = x.endDistance
+                seriesExtra.at(-1).data.at(-1)[1] = x.endElevation
+                
                 const xAxis = x.startDistance;
                 const yAxisMinLine = Math.max((vRange * (this.lineLength / 100)), elevations[x.start] + (vRange * ((this.lineLength / 100) * 0.5)));
                 const labelWidth = Math.abs(this._yAxisMin) + Math.min(this._yAxisMax, yAxisMinLine);
-                //const segmentStart = distances[x.start];
+                
                 const segmentStart = x.startDistance;
-                //const segmentEnd = distances[x.end];
+                
                 const segmentEnd = x.endDistance;
                 const hDist = H.distance(x.distance, {suffix: true, html: true});
                 let segmentOutput = "";
@@ -899,7 +849,6 @@ export class SauceElevationProfile {
                 segmentOutput += " &#x21E2; ";
                 segmentOutput += H.distance(segmentEnd, {suffix: true, html: true});
                 const puImgs = this.setPuImgs(x)
-                //debugger
                 markLineData.push([{
                         xAxis,
                         yAxis: this._yAxisMin + 1,
@@ -950,21 +899,13 @@ export class SauceElevationProfile {
                         symbolSize: [this.em(0.2), this.em(0.26)],
                     }
                 ]);
-                //}
-                //if (this.showSegmentFinish) {
-                    //const xAxisFinish = distances[x.end];
                 const xAxisFinish = x.endDistance;
                 const yAxisMinLineFinish = Math.max((vRange * (this.lineLength / 100)), elevations[x.end] + (vRange * ((this.lineLength / 100) * 0.5)))
                 const labelWidthFinish = Math.abs(this._yAxisMin) + Math.min(this._yAxisMax, yAxisMinLineFinish)
-                //debugger
-                //const segmentStart = distances[x.start];
-                //const segmentEnd = distances[x.end];
-                //const hDist = H.distance(x.distance, {suffix: true, html: true});
                 segmentOutput = "";
                 segmentOutput += H.distance(segmentStart, {suffix: true, html: true});
                 segmentOutput += " &#x21E2; ";
                 segmentOutput += H.distance(segmentEnd, {suffix: true, html: true});
-                //debugger
                 markLineData.push([{
                         xAxis: xAxisFinish,
                         yAxis: this._yAxisMin + 1,
@@ -1017,33 +958,25 @@ export class SauceElevationProfile {
                         symbolSize: [12, 15],
                     }
                 ]);
-                //}
                 this.segmentFinishes.push(xAxisFinish);
-                //this.segmentFinishes.push(distances[x.end]);
 
             }
-            //console.log("this.routeSegmentRanges", this.routeSegmentRanges)
 
         }
         
         if (options.arches) {
-            //const allArches = [...options.arches]
             for (const arch of options.arches) {
                 if (!arch.givesPowerUp) {
                     continue;
                 }
                 const xAxis = arch.startDistance;
-                //const xAxis = distances[arch.index];
                 const epsilon = 50;
                 if (this.segmentFinishes?.find(x => x >= xAxis - epsilon && x <= xAxis + epsilon)) {
-                    //console.warn("Skipping existing arch marker at", xAxis)
                     continue;
                 }
                 const yAxisMinLine = Math.max((vRange * (this.lineLength / 100)), elevations[arch.index] + (vRange * ((this.lineLength / 100) * 0.5)))
-                //console.log("eventPowerups", this.eventPowerups)
                 let puImgs = this.setPuImgs(arch);
                 
-                //debugger
                 markLineData.push([{
                     id: "archLine",
                     xAxis,
@@ -1091,7 +1024,6 @@ export class SauceElevationProfile {
         this.setThemeColorStops(distances, grades);
         this.visualMap = [];
         
-        //if (this.routeSegmentRanges?.length > 0 && this.colorScheme != "sauce") {
         if (this.routeSegmentRanges?.length > 0) {
             let pieces = [];
             for (const range of this.routeSegmentRanges) {
@@ -1100,7 +1032,6 @@ export class SauceElevationProfile {
                     gt: range.start,
                     lte: range.end,
                     color: range.leadin ? range.color : this.hexToRgb(this.segmentShadingColor, (this.gradientOpacity * 1.5))
-                    //color: range.leadin ? range.color : this.segmentShadingColor
                 })
             }
             this.visualMap.push({
@@ -1161,7 +1092,6 @@ export class SauceElevationProfile {
                     tooltip: [0, 1, 2]
                 },
                 lineStyle: {
-                    //width: this.colorScheme === "sauce" ? 1.5 : 0
                     width: this.colorScheme === "sauce" || this.segmentShading === "top" || this.segmentShading === "both" ? this.shadingThickness : 0
                 },                
                 areaStyle: {
@@ -1173,18 +1103,6 @@ export class SauceElevationProfile {
                         x2: 1,
                         y2: 0,
                         colorStops: this.routeColorStops
-                        /*
-                        colorStops: distances.map((x, i) => {
-                            const steepness = Math.abs(grades[i] / 0.12);
-                            const color = Color.fromRGB(steepness, 0.4, 0.5 * steepness)
-                                .lighten(-0.25)
-                                .saturate(steepness - 0.33);
-                            return {
-                                offset: x / (distances[distances.length - 1] - distances[0]),
-                                color: color.toString(),
-                            };
-                        }),
-                        */
                     },
                     opacity: this.gradientOpacity
                 },
@@ -1221,29 +1139,6 @@ export class SauceElevationProfile {
                     const athleteId = api.value(18);
                     const gap = api.value(19);
                     const gapDistance = api.value(20);
-                    /*
-                    let activePowerUpInt = api.value(21);
-                    
-                    let activePowerUp;
-                    if (!isNaN(activePowerUpInt)) {
-                        activePowerUp = zen.puList[activePowerUpInt];
-                    }
-                    */
-                    // finish this!!
-                    /*
-                    if (this.activePowerUps.find(x => x.athleteId === athleteId)) {
-                        const puData = this.activePowerUps.find(x => x.athleteId === athleteId);
-                        if (puData.pu != activePowerUp) {
-                            console.warn("Mismatch on expected powerup.  values are: param.data?[21]", "api.ordinalRawValue(21)", api.ordinalRawValue(21), "api.value(21)", api.value(21))
-                            activePowerUp = puData.pu;
-                        } else {
-                            console.log("Expected powerup matches")
-                        }
-                        //console.log("should be activepowerup", puData.pu, activePowerUp, athleteId)
-                        
-                        
-                    }
-                    */
                     const thisMark = this.marks.get(athleteId);
                     let thisBeaconData = {};
                     let beaconGapText = ``;
@@ -1265,7 +1160,6 @@ export class SauceElevationProfile {
                     }
                     
                     if (thisMark && thisMark.xCoord != distance) {
-                        //console.warn("xCoord", thisMark.xCoord, "and distance", distance, "don't match")
                         distance = thisMark.xCoord
                     }
                     const activePowerUp = thisMark?.state?.activePowerUp;
@@ -1295,7 +1189,6 @@ export class SauceElevationProfile {
                     if (isGroup) {
                         pinSize = isWatching && groupProportion < 1 ? (pinSize * 1.2) + (groupProportion * 0.5) : pinSize + (groupProportion * 0.5)
                         size = isWatching || groupSize > 1 ? this.em(pinSize) : this.em(pinSize / 2);
-                        //size = this.em(isWatching ? pinSize : isBeacon ? pinSize * 0.75 : (isFollowing || isMarked || isTeamMate) ? pinSize * 0.6 : deemphasize ? pinSize * 0.5 : pinSize * 0.38);
                     } else {
                         size = this.em(isWatching ? pinSize : isBeacon ? pinSize * 0.75 : (isFollowing || isMarked || isTeamMate) ? pinSize * 0.6 : deemphasize ? pinSize * 0.5 : pinSize * 0.38);
                     }
@@ -1303,7 +1196,6 @@ export class SauceElevationProfile {
                     const beaconColour = thisBeaconData?.beaconColor ? thisBeaconData.beaconColor : wkg <= 2.0 ? "#ffff00" : (wkg > 2.0 && wkg <= 3.0) ? "#00ffff" : (wkg > 3.0 && wkg < 4.0) ? "#00ff40" : "#ff0000"
                     const groupPath = "path://M 50,50 a 50,50 0 1,0 0,100 a 50,50 0 1,0 0,-100 M 50,150 L 50,250";
                     const position = api.coord([distance, elevation]);
-                    //const size = this.em(isWatching ? 0.9 : deemphasize ? 0.26 : 0.38) * pinSize;
 
                     const catColor = category && this.catColors[category];
                     
@@ -1312,16 +1204,12 @@ export class SauceElevationProfile {
                     if (this.showPinPowerups && typeof(activePowerUp) === "string") {
                         puSvg = `/pages/images/powerups/${activePowerUp}.svg`;
                         puSize = size * this.pinPuSize;
-                        //console.log("active powerup svg", puSvg)
                     }
-                    //const puSvg = !(isNaN(activePowerUp)) ? `/pages/images/powerups/${zen.puList[activePowerUp]}.svg`
                     let thisGroup = isGroup ? this.groups?.find(x => x.athletes.some(y => y.athleteId === athleteId)) : null;
                     let pinPie;
                     if (this.colorPinsByCat && this.eventInfo?.cullingType === "CULLING_EVENT_ONLY") {
                         if (isGroup && thisGroup) {
                             pinPie = this.getPinPie(thisGroup, this.catColors, isWatching)
-                            //console.log("pinPie", pinPie)
-                            //debugger
                         } else if (isGroup && !thisGroup) {
                             thisGroup = this.groups?.find(x => x.id === athleteId);
                             if (thisGroup) {
@@ -1359,18 +1247,14 @@ export class SauceElevationProfile {
                                         position: api.coord([distance, elevation]),
                                         rotation: Math.atan(visualGrade),
                                         style: {
-                                            text: `${thisBeaconData?.athlete?.sanitizedFullname || ''} ${beaconGapText}`,
-                                            //text: `${thisBeaconData?.athlete?.sanitizedFullname || ''} (${thisBeaconData?.state?.pacerBotGroupSize || ''})\n${thisBeaconData?.gapDistance > 0 ? '' : '\u21A6'} ${H.distance(Math.abs(thisBeaconData?.gapDistance), {suffix: true})}${thisBeaconData?.gapDistance > 0 ? '\u21A4' : ''}`,
+                                            text: `${thisBeaconData?.athlete?.sanitizedFullname || ''} ${beaconGapText}`,                                            
                                             x: 0,
-                                            //y: -size * 0.75,
                                             y: -size * 2,
-                                            //fontSize: (size / 3) * this.fontScale,
                                             fontSize: this.em(this.fontScale * 0.25),
                                             fontWeight: 'bold',
                                             textAlign: 'center',
                                             textVerticalAlign: 'middle',
                                             fill: thisBeaconData?.beaconColor || '#ffffff',
-                                            //backgroundColor: '#333',
                                             borderColor: "lightGrey",
                                             borderWidth: 0,
                                             borderRadius: 4,
@@ -1383,17 +1267,13 @@ export class SauceElevationProfile {
                                         rotation: Math.atan(visualGrade),
                                         style: {
                                             text: empText,
-                                            //text: isEmphasisRider ? `${empRider?.nickName ? empRider.nickName : ad?.athlete?.firstName}\n${this.showDistanceGap && gapDistance ? H.distance(gapDistance, {suffix: true}) : ""}\n${this.showTimeGap && gap ? H.timer(gap, {long: true}) : ""}` : '',
                                             x: 0,
-                                            //y: -size * 0.75,
                                             y: -size * 5,
-                                            //fontSize: (size / 3) * this.fontScale,
                                             fontSize: this.em(this.fontScale * 0.2),
                                             fontWeight: 'bold',
                                             textAlign: 'center',
                                             textVerticalAlign: 'middle',
                                             fill: '#ffffff',
-                                            //backgroundColor: '#333',
                                             borderColor: "lightGrey",
                                             borderWidth: isEmphasisRider ? 1 : 0,
                                             borderRadius: 4,
@@ -1453,13 +1333,7 @@ export class SauceElevationProfile {
                                                 x: 0.5,
                                                 y: 0.3,
                                                 r: 1.68,
-                                                colorStops: [/*{
-                                                    offset: 0,
-                                                    color: deemphasize ? '#fff5' : '#fffa',
-                                                }, {
-                                                    offset: 0.22,
-                                                    color: deemphasize ? '#eee7' : '#eeed',
-                                                }, */{
+                                                colorStops: [{
                                                     offset: 0.26,
                                                     color: Color.fromHex(catColor).alpha(deemphasize ? 0.7 : 0.9).toString(),
                                                 }],
@@ -1472,10 +1346,6 @@ export class SauceElevationProfile {
                 },
                 tooltip: {
                     trigger: 'item',
-                    /*
-                    formatter: params => {
-                        const mark = this.marks.get(+params.name);
-                        */
                        appendTo: document.body,
                     formatter: entry => {
                         const mark = this.marks.get(/*id*/ entry.data.name);
@@ -1484,7 +1354,6 @@ export class SauceElevationProfile {
                         }
                         const ad = Common.getAthleteDataCacheEntry(mark.athleteId, {maxAge: 1e9});
                         const name = ad?.athlete?.fLast || `ID: ${mark.athleteId}`;
-                        //return `${name}, ${H.power(mark.state.power, {suffix: true})}`;
                         return this._tooltipFormat(
                             `${name}: ${H.power(mark.state.power, {suffix: true, html: true})}`);
                     }
@@ -1499,7 +1368,6 @@ export class SauceElevationProfile {
             return;
         }
         this._busy = true;
-        //force = this.fastUpdates;
         try {
             return await this._renderAthleteStates(states, force);
         } finally {
@@ -1587,8 +1455,6 @@ export class SauceElevationProfile {
         const y2 = this.chart.convertToPixel({yAxisIndex: 0}, -1);
         const chartAspectRatio = (y2 - y1) / (x2 - x1);
         const marks = Array.from(this.marks.values());
-        //console.log("marks", marks)
-        //marks.sort((a, b) => a.athleteId === this.watchingId ? 1 : b.athleteId === this.watchingId ? -1 : 0);
         marks.sort((a, b) => 
             a.athleteId === this.watchingId ? 1 : 
             b.athleteId === this.watchingId ? -1 : 
@@ -1598,15 +1464,12 @@ export class SauceElevationProfile {
         );        
         const data = marks.map(mark => {
             let state = mark.state;
-            //let ad = this.nearby?.find(x => x.athleteId === state.athleteId);            
             let ad;
             if (!ad) {
-                //console.log("ad not found in nearby, checking cache", this.nearby?.length)
                 ad = Common.getAthleteDataCacheEntry(state.athleteId);
             };
                         
             if (!ad) {
-                //console.log("Missing ad, refreshing...")
                 Common.getAthleteDataCached(state.athleteId).then(result => {
                     ad = result;
                 })
@@ -1746,7 +1609,6 @@ export class SauceElevationProfile {
                     this.watchingSpeedData.shift();
                 };
             
-                //console.log("xCoord", xCoord)
                 if (this.showNextSegment) {
                     this.setNextSegmentData(xCoord, state, ad);
                 } else {
@@ -1802,11 +1664,9 @@ export class SauceElevationProfile {
                         if (this.zoomedLap != currentLap) {
                             const lapStart = currentLap === 0 ? this._distances[0] : sg.laps === currentLap + 1 ? this.lapOffsets.at(-1) : this.lapOffsets[currentLap];
                             const lapEnd = this.lapOffsets[currentLap + 1] || this._distances.at(-1);
-                            //debugger
                             this.setZoom(lapStart, lapEnd);
                             this.zoomedLap = currentLap;
                         }
-                        //debugger
                     }
                 } else if (!this.manualZoom && !this.zoomedSegment && this.profileZoom) {                    
                     if (this.zoomRemainingRoute) {
@@ -1824,10 +1684,8 @@ export class SauceElevationProfile {
                     }
                 } else {
                     if (this.zoomedIn && !this.zoomedSegment && !this.manualZoom && !this.zoomOverride) {
-                        //console.log("zooming out due to no zoom options")
                         this.zoomOut();
                     }
-                    //zoom out
                 } 
                 if (this.showLineAhead && this.route) {
                     this.setLineAhead(xCoord);
@@ -2095,21 +1953,15 @@ export class SauceElevationProfile {
             }
         }
         this.zenSegmentData = allSegmentData;
-        //debugger
     }
     async setSegmentData(prelude, {lapOffsets, segments, sectors, arches, laps}) {
         const allSegmentData = [];
-        //debugger
         const courseSegments = await Common.rpc.getSegments(this.courseId);
         const routeArches = arches;
         const routeSegments = segments;
         const epsilon = 10;
-        //figure out how to figure interludes in to calcs
-        //debugger
         const leadinDistance = prelude === "leadin" ? this.route.meta.leadinDistance : prelude === "weld" ? this.route.meta.weldDistance : 0;
         const weldDistance = this.route?.meta.weldDistance || 0;
-        //if (laps > 1) {
-        //console.log("routeArches", ...arches, "routeSegments", segments)
         for (const arch of routeArches) {
             arch.lap = arch.lap ?? 0;
             if (arch.lap === 0) {
@@ -2153,7 +2005,6 @@ export class SauceElevationProfile {
                                                             x.offset <= segment.offset + segment.distance + epsilon);
             if (segmentArchIdx === -1) {
                 console.warn("Did NOT find a matching arch for segment", segment, "in routeArches", routeArches)
-                //debugger
             } else {
                 routeArches.splice(segmentArchIdx, 1);
             }
@@ -2184,7 +2035,6 @@ export class SauceElevationProfile {
         };
         
         this.zenSegmentData = sanitizedSegmentData;
-        //console.log("sanitizedSegmentData", sanitizedSegmentData)
         return sanitizedSegmentData;
     }
 
@@ -2193,7 +2043,6 @@ export class SauceElevationProfile {
         const nextSegmentIdx = this.zenSegmentData ? zen.getNextSegment(this.zenSegmentData, xCoord) : -1;
         const recentSpeed = (this.watchingSpeedData.reduce((sum, entry) => sum + entry.speed, 0)) / this.watchingSpeedData.length;
         const avgSpeed = recentSpeed || state.speed;
-        //const avgSpeed = this.watchingData?.stats?.speed?.smooth[60] || state.speed;
         if (nextSegmentIdx === -1) {
             if (!this.route) {
                 this.refresh = this.fastUpdates ? 200 : 1000;
@@ -2259,8 +2108,7 @@ export class SauceElevationProfile {
                             &nbsp<img src="/pages/images/powerups/LIGHTNESS.svg" class="puImg">
                             &nbsp<img src="/pages/images/powerups/DRAFTBOOST.svg" class="puImg">
                             &nbsp<img src="/pages/images/powerups/AERO.svg" class="puImg">
-                        `
-                        //puImgs += '&nbsp<img src="/pages/images/powerups/BONUS_XP_LIGHT.svg" class="puImg">'
+                        `                        
                     }
                 } else if (this.eventPowerups[0].type == "nopowerups") {
                     puImgs += '&nbsp<img src="/pages/images/powerups/BONUS_XP_LIGHT.svg" class="puImg">'
@@ -2275,9 +2123,7 @@ export class SauceElevationProfile {
                 if (archConfig?.powerups[nextArchId]) {
                     puImgs += `<img src="/pages/images/powerups/${archConfig.powerups[nextArchId]}.svg" class="puImg">`
                     foundPuInfo = true;
-                } /* else {
-                    puImgs += '&nbsp<img src="./images/smallXP.png" class="puImg">'
-                }*/
+                }
                 if (!foundPuInfo) {
                     const powerupPercent = this.eventPowerups?.find(x => x.type === "powerup_percent");
                     puImgs += "&nbsp;"
@@ -2299,10 +2145,6 @@ export class SauceElevationProfile {
     _setAthleteSegmentData(xCoord) {        
         const nextSegmentIdx = zen.getNextSegment(this.zenSegmentData, xCoord);
         if (nextSegmentIdx === -1) {
-            //const distFinish = parseInt(this._distances.at(-1) - xCoord);
-            //this.refresh = distFinish < 1000 ? 333 : 1000;
-            //const distFinishOut = distFinish < 1000 ? `${distFinish}m` : `${(distFinish / 1000).toFixed(2)}km`
-            //nextSegmentDiv.innerHTML = `Finish: ${distFinishOut}`;
             return;
         }
         const nextSegment = this.zenSegmentData[nextSegmentIdx];
@@ -2331,7 +2173,6 @@ export class SauceElevationProfile {
             }
         };
         Common.rpc.updateAthleteData(this.watchingId, athleteSegmentData)
-        //debugger
     };
 
     updateSegmentShading() {
@@ -2346,15 +2187,12 @@ export class SauceElevationProfile {
                 areaStyle: {
                     color: this.segmentShadingColor,
                     opacity: this.colorScheme != "sauce" ? (this.gradientOpacity + 0.1) : 0.4,
-                    //opacity: this.colorScheme != "sauce" && this.segmentShading === "full"? (this.gradientOpacity + 0.1) : 0.4,
-                    //opacity: this.gradientOpacity * 1.5
                 },
                 data: s.data.map(point => {
                     let segmentShadingHeight;
                     if (this.segmentShading === "full" || this.colorScheme === "sauce") {
                         segmentShadingHeight = this._elevations[Common.binarySearchClosest(this._distances, point[0])];
                     } else if (this.segmentShading === "both" || this.segmentShading === "bottom") {
-                        //segmentShadingHeight = (this.vRange * 0.01 * this.shadingThickness) + this._yAxisMin;
                         segmentShadingHeight = Math.min((vRange * 0.01 * this.shadingThickness) + yZoomMin, this._elevations[Common.binarySearchClosest(this._distances, point[0])]);
                     } else {
                         segmentShadingHeight = -100;
@@ -2372,12 +2210,10 @@ export class SauceElevationProfile {
         this.chart.setOption({ series: segmentShading });        
     };
 
-    updateMarklines() {        
-        //fix line length when 1
+    updateMarklines() {
         const yAxisOffset = this.yAxisMin;
         const minEl = Math.max(this._yMin + yAxisOffset, this._yMax);
         const vRange = minEl - this._yMin;
-        //console.log("yAxisOffset", yAxisOffset, "minEl", minEl, "vRange", vRange)
         const allMarkLines = this.chart.getOption().series.find(x => x.id && x.id === "elevation");
         if (!allMarkLines.markLine) {
             return;
@@ -2439,16 +2275,12 @@ export class SauceElevationProfile {
                         line.lineStyle.type = this.lineTypeFinish;
                         line.lineStyle.width = this.showSegmentFinish ? this.lineSize : 0;
                     } else if (line.id === "segmentFinishSymbol") {
-                        //const yAxisMinLine = Math.max((vRange * (this.lineLength / 100)), this._elevations[Common.binarySearchClosest(this._distances, line.xAxis)] + (vRange * ((this.lineLength / 100) * 0.5)));                    
-                        const yAxisMinLine = Math.max((this._yAxisMax * (this.lineLength / 100)), this._elevations[Common.binarySearchClosest(this._distances, line.xAxis)] + (vRange * ((this.lineLength / 100) * 0.5)));                    
-                        //console.log("minLine finish", yAxisMinLine)
+                        const yAxisMinLine = Math.max((this._yAxisMax * (this.lineLength / 100)), this._elevations[Common.binarySearchClosest(this._distances, line.xAxis)] + (vRange * ((this.lineLength / 100) * 0.5)));
                         line.yAxis = yAxisMinLine > this._yAxisMax ? this._yAxisMax : yAxisMinLine;
                         line.symbol = this.showSegmentFinish ? this.finishSymbol : 'none'
                     }
-                    //debugger
                 }
             }
-            //debugger
         }
         if (archLines.length > 0) {
             for (const arch of archLines) {
@@ -2479,7 +2311,6 @@ export class SauceElevationProfile {
                 }
             }
         }
-        //debugger
         this.chart.setOption({
             series: {
                 id: 'elevation',                
@@ -2507,14 +2338,13 @@ export class SauceElevationProfile {
             const vRange = minEl - this._yMin;
             for (let segment of segmentLines) {
                 const yAxisMinLine = Math.max((vRange * (this.lineLength / 100)), this._elevations[Common.binarySearchClosest(this._distances, segment.xAxis)] + (vRange * ((this.lineLength / 100) * 0.5)))
-                //debugger
+                
                 segment.yAxis = yAxisMinLine > this._yAxisMax ? this._yAxisMax : yAxisMinLine;
             }
         }
         for (let markLine of currentMarkLines.markLine.data) {
             if (Array.isArray(markLine)) {
                 for (let line of markLine) {
-                    //debugger
                     let width = this.lineSize;
                     let showLabel = true;
                     if (line.id === "maxLine") {
@@ -2537,7 +2367,6 @@ export class SauceElevationProfile {
                         line.lineStyle.color = line.id === "maxLine" ? this.maxLineColor : this.lineColor;
                         line.lineStyle.type = line.id === "maxLine" ? this.maxLineType : line.id === "segmentFinish" ? this.lineTypeFinish : this.lineType;
                         line.lineStyle.width = width;
-                        //line.lineStyle.width = line.id === "maxLine" ? this.showElevationMaxLine ? this.lineSize : 0 : this.lineSize;
                     }
                     if (line.label) {
                         line.label.color = line.id === "maxLine" ? this.maxLineColor : this.textColor;
@@ -2557,7 +2386,6 @@ export class SauceElevationProfile {
                         s.label.width = width;                     
                     }                    
                 }
-                //debugger
             }
             
         }
@@ -2565,7 +2393,6 @@ export class SauceElevationProfile {
             
             for (let segment of currentSegmentLines) {                
                 segment.label.fontSize = this.segmentFontSize;
-                //segment.label.width = this.segmentLabelWidth;
             };
             this.chart.setOption({
                 series: {
@@ -2576,7 +2403,6 @@ export class SauceElevationProfile {
                 }
             });
         }
-        //debugger
     }
 
     setLineAhead(xCoord) {
@@ -2601,7 +2427,6 @@ export class SauceElevationProfile {
             currentAheadLine.lineStyle.width = this.lineSize;
             currentAheadLine.label.color = this.aheadLineColor;
             currentAheadLine.label.formatter = `+${this.distanceAhead}m`;
-            //currentAheadLine.label.formatter = `${H.distance(this.distanceAhead, {precision: this.distanceAhead < 1000 ? 0 : 1, suffix: true})}`;
             currentAheadLine.label.fontSize = this.em(this.fontScale * 0.3);
         } else {           
             let newAheadLine = {                                        
@@ -2616,7 +2441,6 @@ export class SauceElevationProfile {
                     show: true,
                     position: 'end',
                     formatter: `+${this.distanceAhead}m`,
-                    //formatter: `${H.distance(this.distanceAhead, {precision: this.distanceAhead < 1000 ? 0 : 1, suffix: true})}`,
                     rotate: 0,
                     color: this.aheadLineColor,
                     fontSize: this.em(this.fontScale * 0.3)
@@ -2624,7 +2448,6 @@ export class SauceElevationProfile {
             }
             currentMarkLines.markLine.data.push(newAheadLine)                                    
         }
-        //debugger
         this.chart.setOption({
             series: {
                 id: 'elevation',
@@ -2709,7 +2532,6 @@ export class SauceElevationProfile {
         this.setZoomY(minEl, maxEl)
         currentZoom = this.chart.getOption().dataZoom;
         const allMarkLines = this.chart.getOption().series[0].markLine.data;
-        //const visibleMarkLines = allMarkLines.filter(x => x.id !="maxLine" && x.some(y => y.xAxis > currentZoom[0].startValue && y.xAxis < currentZoom[0].endValue))
         const visibleMarkLines = allMarkLines.filter(x => Array.isArray(x) && x.some(y => y.id != "maxLine" && y.xAxis > currentZoom[0].startValue && y.xAxis < currentZoom[0].endValue))
         const yZoomMin = currentZoom[1].startValue;
         const yZoomMax = currentZoom[1].endValue;
@@ -2721,11 +2543,9 @@ export class SauceElevationProfile {
                     ),
                     this._yAxisMax
             );
-            //const yAxisMinLine = Math.max((vRange * (this.lineLength / 100)), this._elevations[Common.binarySearchClosest(this._distances, line[0].xAxis)] + (vRange * ((this.lineLength / 100) * 0.5)));
-            //debugger            
+            
             line[0].yAxis = yZoomMin;      
             line[1].yAxis = Math.min(yAxisMinLine, yZoomMax);
-            //line[1].yAxis = Math.min(newYMin + lineHeight + adjustment, maxEl);
         }
         
         if (this.showElevationMaxLine) {
@@ -2733,15 +2553,10 @@ export class SauceElevationProfile {
             const maxElIdx = visibleRange.indexOf(maxVisibleEl);
             const maxElDist = visibleRangeDist[maxElIdx];
             const relOffset = (maxElDist - visibleRangeDist[0]) / (visibleRangeDist.at(-1) - visibleRangeDist[0]);
-            //const relOffset = (visibleRangeDist.at(-1) - visibleRangeDist[0])
-            //console.log("relOffset", relOffset, maxElDist, visibleRangeDist.at(-1), visibleRangeDist[0])
-            //console.log("relOffset", relOffset)
             const leftRight = visibleRangeDist.length / 2
             this.visibleMax = parseInt(maxVisibleEl);
-            //debugger
             if (maxLine) {
                 maxLine[0].yAxis = maxVisibleEl;
-                //maxLine[0].xAxis = maxElDist;
                 maxLine[1].yAxis = maxVisibleEl;
                 let xAxisEnd;
                 let xAxisStart;
@@ -2762,13 +2577,8 @@ export class SauceElevationProfile {
                 }
                 maxLine[0].xAxis = xAxisStart;
                 maxLine[1].xAxis = xAxisEnd;
-                //console.log("visible", currentZoom[0].startValue, currentZoom[0].endValue, "line start", maxLine[0].xAxis, "end", maxLine[1].xAxis, "relOffset", relOffset)
-                //maxLine[1].xAxis = relOffset < 0.5 ? currentZoom[0].endValue : currentZoom[0].startValue;
-                //maxLine[1].xAxis = maxElIdx > leftRight ? currentZoom[0].endValue : currentZoom[0].startValue;
             }
-            //debugger
         }
-        //debugger
         this.chart.setOption({
             series: {
                 id: "elevation",
@@ -2778,8 +2588,6 @@ export class SauceElevationProfile {
             }
         })
         this.updateSegmentShading();
-        //debugger
-        
         
     }
 
@@ -2848,7 +2656,6 @@ export class SauceElevationProfile {
                 }],
                 grid: [{
                     outerBoundsMode: 'auto',
-                    //bottom: 25 * this.fontScale
                 }]
             })
         } else {
@@ -2874,9 +2681,7 @@ export class SauceElevationProfile {
         if (this.colorScheme != "custom") {
             currentScheme = themeColorRanges.find(x => x.id === this.colorScheme);
         } else {
-            //debugger
             const customScheme = this.customTheme ? JSON.parse(this.customTheme) : JSON.parse(Common.settingsStore.get("customTheme"));
-            //debugger
             for (const r of customScheme) {
                 const rgb = this.hexToRgb2(r.color)
                 customRanges.push({
@@ -2885,9 +2690,7 @@ export class SauceElevationProfile {
                     g: rgb.g,
                     b: rgb.b
                 });
-                //debugger
             }
-            //debugger
         }
         if (currentScheme) {
             ranges = currentScheme.ranges;
@@ -3017,7 +2820,6 @@ export class SauceElevationProfile {
         const g = (bigint >> 8) & 255;
         const b = bigint & 255;
         return {r: r, g: g, b: b}
-        //return `rgba(${r}, ${g}, ${b}, ${opacity})`;
     } 
 
     setMaxLine(distances, elevations, markLineData) {
@@ -3083,12 +2885,10 @@ export class SauceElevationProfile {
                 ...(s.type === 'line' ? {
                     areaStyle: {
                         opacity: this.colorScheme != "sauce" ? (this.gradientOpacity + 0.1) : 0.4,
-                        //opacity: opacity + 0.1
                     },
                     emphasis: {
                         areaStyle: {
                             opacity: this.colorScheme != "sauce" ? (this.gradientOpacity + 0.2) : 0.5,
-                            //opacity: opacity + 0.2
                         }
                     }} : {}),
                 id: s.id
@@ -3096,52 +2896,11 @@ export class SauceElevationProfile {
         })
     }
     onZoom(zoomies) {
-        //console.log("dataZoom", zoomies)
         if (zoomies.dataZoomIndex === 1) { // don't go into a recursion loop due to setting the Y zoom
             return;
         }
         this.setYAxis();
         return;
-        /*
-        if (!this.showElevationMaxLine) {
-            return;
-        };
-        */
-        const distStartIdx = Common.binarySearchClosest(this._distances, zoomies.startValue);
-        const distEndIdx = Common.binarySearchClosest(this._distances, zoomies.endValue);
-        const maxVisibleY = Math.max(...this._elevations.slice(distStartIdx, distEndIdx + 1));
-        const minVisibleY = Math.min(...this._elevations.slice(distStartIdx, distEndIdx + 1));
-        //if (maxVisibleY - minVisibleY > this.yAxisMin) {
-        const yAxisOffset = this.yAxisMin;
-        const minEl = Math.max(this._yMin + yAxisOffset, this._yMax);
-        const vRange = maxVisibleY - minVisibleY;
-        // Echarts bug requires floor/ceil to avoid missing markLines
-        //this._yAxisMin = Math.floor(this._yMin - (vRange * 0.10));        
-        //this._yAxisMax = Math.ceil(minEl + (vRange * 0.10));
-        debugger
-        /*
-        if (minVisibleY - (vRange * 0.10) + this.yAxisMin < maxVisibleY + (vRange * 0.10) ) {
-            this.chart.setOption({
-                yAxis: [{
-                    name: "",
-                    max: maxVisibleY + (vRange * 0.10),
-                    min: minVisibleY - (vRange * 0.10)
-                }]
-            })
-            //console.log("setting yAxis to", minVisibleY + 5, "and", maxVisibleY + 5)
-        } else {
-            this.chart.setOption({
-                yAxis: [{
-                    name: "",
-                    max: this._yAxisMax,
-                    min: this._yAxisMin
-                }]
-            })
-            //console.log("setting yAxis to max", this._yAxisMax, "and", this._yAxisMin)
-            //debugger
-        }
-        */
-        //debugger
     }
     showContextMenu(event, xAxisValue) {
         clearInterval(this.menuTimeout)
@@ -3153,7 +2912,6 @@ export class SauceElevationProfile {
     }
 
     hideContextMenu() {
-        //debugger
         document.getElementById('chartContextMenu').style.display = 'none';
         clearInterval(this.menuTimeout);
         
@@ -3205,9 +2963,7 @@ export class SauceElevationProfile {
     }
     setPuImgs(arch) {
         let puImgs = ""
-        //debugger
         if (this.showPowerupArches && this.eventPowerups?.length > 0 && this.eventPowerups[0]?.type != "nopowerups") { 
-            //debugger
             const archId = arch.segment.archId || 0;
             if (this.eventPowerups[0].type == "powerup_percent") {                                                
                 puImgs += "&nbsp;"
