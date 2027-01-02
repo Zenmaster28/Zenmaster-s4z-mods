@@ -641,8 +641,8 @@ export class SauceElevationProfile {
         }
         this.setData(distances, elevations, grades, {lapOffsets, segments, sectors, arches});
         this.setXAxis();        
-        this.setFontScale();               
-        this.updateMarklines();
+        this.setFontScale();    
+        //this.updateMarklines();
         this.setYAxis(); 
         this.updateSegmentShading();
         this.setSegmentDataFromChart();
@@ -666,6 +666,7 @@ export class SauceElevationProfile {
             //console.log(`Chart Line ${i} ${chartMarkLines[i][0].xAxis}, zenLine ${this.zenSegmentData[i].markLine}`)
         }
         */
+        this.updateMarklines();
         return this.route;
     }
 
@@ -1802,7 +1803,7 @@ export class SauceElevationProfile {
         }
         if (this.routeId != null) {
             let profileDistance;
-            if (state.routeId !== this.routeId) {
+            if (this.zenCustomRoute || state.routeId !== this.routeId) {
                 // Not on our route but perhaps nearby..
                 if (!this._lastWatchingMeta) {
                     return;
@@ -2233,16 +2234,7 @@ export class SauceElevationProfile {
             
         };
         if (segmentLines.length > 0) {
-            for (const segment of segmentLines) {
-                const y1 = this.chart.convertToPixel({ yAxisIndex: 0 }, segment[0].yAxis);
-                const y2 = this.chart.convertToPixel({ yAxisIndex: 0 }, segment[1].yAxis);
-
-                const width = Math.max(0, Math.abs(y2 - y1) - 10);
-                for (let s of segment) {
-                    if (s.label) {
-                        s.label.width = width;                     
-                    }                    
-                }
+            for (const segment of segmentLines) {                
                         
                 for (const line of segment) {
                     if (line.id === "segmentStart") {                        
@@ -2280,6 +2272,16 @@ export class SauceElevationProfile {
                         line.symbol = this.showSegmentFinish ? this.finishSymbol : 'none'
                     }
                 }
+                const y1 = this.chart.convertToPixel({ yAxisIndex: 0 }, segment[0].yAxis);
+                const y2 = this.chart.convertToPixel({ yAxisIndex: 0 }, segment[1].yAxis);
+
+                const width = Math.max(0, Math.abs(y2 - y1) - 10);
+                //debugger
+                for (let s of segment) {
+                    if (s.label) {
+                        s.label.width = width;                     
+                    }                    
+                }
             }
         }
         if (archLines.length > 0) {
@@ -2297,18 +2299,21 @@ export class SauceElevationProfile {
                     }
                 }
             }
-            //debugger
         }
         if (lapMarkers.length > 0) {
             for (const lap of lapMarkers) {
                 for (const line of lap) {
                     if (line.label) {
+                        line.label.position = 'insideMiddleTop';
                         line.label.show = this.showLapMarker ? true : false;
                     }
                     if (line.lineStyle) {
-                        line.lineStyle.width = this.showLapMarker ? 1 : 0;
+                        line.lineStyle.width = this.showLapMarker ? 0 : 0;
                     }
                 }
+                //debugger
+                lap[0].yAxis = this._elevations[Common.binarySearchClosest(this._distances, lap[1].xAxis)]
+                //lap[1].yAxis = this._elevations[Common.binarySearchClosest(this._distances, lap[1].xAxis)]
             }
         }
         this.chart.setOption({
